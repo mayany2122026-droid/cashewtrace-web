@@ -322,26 +322,6 @@ export default function EcosystemHeader({
               <span>{isFrench ? '🛍️ Boutique' : isJapanese ? '🛍️ ご注文' : isKorean ? '🛍️ 상품 주문' : isKhmer ? '🛍️ កុម្ម៉ង់ទិញ' : '🛍️ Shop'}</span>
             </button>
 
-            {/* 3b. DamDoh CSV & HACCP Traceability Switcher */}
-            <button
-              type="button"
-              id="header-trace-haccp-btn"
-              onClick={() => onSelectProject(currentProject === 'traceability' ? 'store' : 'traceability')}
-              className={`flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs font-bold shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 border ${
-                currentProject === 'traceability'
-                  ? 'bg-emerald-700 text-white border-emerald-800'
-                  : 'bg-teal-50 hover:bg-teal-100 text-teal-950 border-teal-200'
-              }`}
-              title={isKhmer ? 'ប្រព័ន្ធតាមដាន DamDoh CSV & ស្តង់ដារ HACCP Mayany' : 'DamDoh CSV Bridge & Mayany HACCP Traceability Portal'}
-            >
-              <span>🔗</span>
-              <span className="font-extrabold">
-                {currentProject === 'traceability'
-                  ? (isKhmer ? 'ហាងទំនិញ' : 'Store')
-                  : (isKhmer ? 'តាមដាន & HACCP' : 'Trace & HACCP')}
-              </span>
-            </button>
-
             {/* 4. Language Selector (Last one) */}
             <div className="shrink-0">
               <LanguageToggle variant="compact" />
