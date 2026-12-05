@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   Layers, ChevronDown, User, Phone, LogOut, 
   Home, Sparkles, ShieldCheck, Check, Lock, BookOpen,
-  Facebook, Globe, ShoppingBag, Download
+  Facebook, Globe, ShoppingBag
 } from 'lucide-react';
 import CashewTraceLogo, { CashewTraceIcon } from './CashewTraceLogo';
 import LanguageToggle from './LanguageToggle';
@@ -72,6 +72,18 @@ export const ALL_PROJECTS: ProjectOption[] = [
     badgeEnglish: 'GHP/HACCP',
     badgeColor: 'bg-amber-100 text-amber-900',
     requiresSignIn: true
+  },
+  {
+    id: 'traceability',
+    titleKhmer: 'ប្រព័ន្ធតាមដាន DamDoh CSV, ការបកសំបកសិប្បកម្ម & HACCP Mayany',
+    titleEnglish: 'DamDoh CSV Bridge, Shelling Mass-Balance & Mayany HACCP Portal',
+    shortKhmer: 'តាមដាន & HACCP',
+    shortEnglish: 'Trace & HACCP',
+    icon: '🔗',
+    badgeKhmer: 'DamDoh + HACCP',
+    badgeEnglish: 'DamDoh + HACCP',
+    badgeColor: 'bg-emerald-100 text-emerald-900',
+    requiresSignIn: false
   },
   {
     id: 'mango',
@@ -288,18 +300,6 @@ export default function EcosystemHeader({
               <Facebook className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-blue-600 shrink-0" />
               <span className="font-bold text-xs sm:text-sm">Mayany Enterprise FB</span>
             </a>
-
-            {/* Direct Website ZIP Download Button */}
-            <a
-              href="/download"
-              download="product-certificate-fix.zip"
-              id="header-download-zip-btn"
-              className="flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer whitespace-nowrap border border-amber-600"
-              title={isFrench ? 'Télécharger les dernières mises à jour (.zip)' : isJapanese ? '最新コードパッケージ (.zip) をダウンロード' : 'Download latest code updates (.zip)'}
-            >
-              <Download className="w-4 h-4 text-slate-950 shrink-0" />
-              <span>{isFrench ? 'Télécharger (.zip)' : isJapanese ? 'ダウンロード (.zip)' : isKhmer ? 'ទាញយក (.zip)' : 'Download (.zip)'}</span>
-            </a>
           </div>
 
           {/* Row 2 on mobile: Purchase Order button & Language Selector */}
@@ -322,28 +322,25 @@ export default function EcosystemHeader({
               <span>{isFrench ? '🛍️ Boutique' : isJapanese ? '🛍️ ご注文' : isKorean ? '🛍️ 상품 주문' : isKhmer ? '🛍️ កុម្ម៉ង់ទិញ' : '🛍️ Shop'}</span>
             </button>
 
-            {/* 3b. 13-Step Packaging Studio Quick Switcher */}
-            {currentProject === 'packaging' ? (
-              <button
-                type="button"
-                onClick={() => onSelectProject('store')}
-                className="flex items-center justify-center gap-1 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs font-black bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-sm transition-all active:scale-95 cursor-pointer whitespace-nowrap border border-amber-500"
-                title={isFrench ? 'Retour à la boutique Mayany' : 'Return to Mayany Storefront'}
-              >
-                <span>🏪</span>
-                <span>{isFrench ? 'Boutique' : isJapanese ? '店舗' : isKhmer ? 'ហាងទំនិញ' : 'Store'}</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onSelectProject('packaging')}
-                className="flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs font-bold bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
-                title={isFrench ? 'Studio d\'Étiquettes en 13 Étapes (CS 001)' : '13-Step Packaging Label Studio (CS 001)'}
-              >
-                <span>🏷️</span>
-                <span className="font-extrabold">{isFrench ? '13 Étapes' : isJapanese ? '13工程ラベル' : isKhmer ? 'ស្លាក ១៣ ជំហាន' : '13 Steps'}</span>
-              </button>
-            )}
+            {/* 3b. DamDoh CSV & HACCP Traceability Switcher */}
+            <button
+              type="button"
+              id="header-trace-haccp-btn"
+              onClick={() => onSelectProject(currentProject === 'traceability' ? 'store' : 'traceability')}
+              className={`flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs font-bold shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 border ${
+                currentProject === 'traceability'
+                  ? 'bg-emerald-700 text-white border-emerald-800'
+                  : 'bg-teal-50 hover:bg-teal-100 text-teal-950 border-teal-200'
+              }`}
+              title={isKhmer ? 'ប្រព័ន្ធតាមដាន DamDoh CSV & ស្តង់ដារ HACCP Mayany' : 'DamDoh CSV Bridge & Mayany HACCP Traceability Portal'}
+            >
+              <span>🔗</span>
+              <span className="font-extrabold">
+                {currentProject === 'traceability'
+                  ? (isKhmer ? 'ហាងទំនិញ' : 'Store')
+                  : (isKhmer ? 'តាមដាន & HACCP' : 'Trace & HACCP')}
+              </span>
+            </button>
 
             {/* 4. Language Selector (Last one) */}
             <div className="shrink-0">
