@@ -220,52 +220,67 @@ export default function EcosystemHeader({
       id="ecosystem-global-header"
       className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm px-3 sm:px-6 md:px-8 py-3 sm:py-4 md:py-5 min-h-[74px] sm:min-h-[84px] flex items-center"
     >
-      <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center justify-between gap-3 sm:gap-4 md:gap-5">
+      <div className="max-w-7xl mx-auto w-full flex flex-col xl:flex-row items-center justify-between gap-3 sm:gap-4">
         
         {/* Left: Brand Identity & Home Link */}
-        <div className="flex items-center justify-between w-full lg:w-auto gap-2 sm:gap-3 overflow-x-auto no-scrollbar py-0.5">
+        <div className="flex items-center justify-between w-full xl:w-auto gap-2 sm:gap-3 py-0.5 min-w-0">
           <button
             type="button"
             id="header-brand-home-btn"
             onClick={() => onSelectProject(isCashewHost ? 'home' : 'store')}
             className="flex items-center gap-2 sm:gap-3 text-left group transition-transform active:scale-98 cursor-pointer shrink-0"
-            title="MAYANY Enterprise • Powered by CashewTrace"
+            title={isCashewHost ? 'CashewTrace • Cambodia Agro-Traceability' : 'MAYANY Enterprise • Powered by CashewTrace'}
           >
-            {/* 1. MAYANY Enterprise Logo FIRST */}
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-              <img
-                src="/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg"
-                alt="MAYANY Enterprise"
-                className="h-10 sm:h-12 md:h-13.5 w-10 sm:w-12 md:w-13.5 rounded-full object-cover ring-2 ring-amber-400 shadow-md shrink-0 transition-transform group-hover:scale-105"
-              />
-              <div className="text-left">
-                <span className="font-extrabold text-xs sm:text-sm md:text-base tracking-tight text-slate-900 block leading-tight whitespace-nowrap">
-                  MAYANY Enterprise
-                </span>
-                <span className="text-[9px] sm:text-[10px] md:text-xs text-amber-700 font-bold uppercase tracking-wider block">
-                  Artisan Agro-Food
-                </span>
-              </div>
-            </div>
+            {isCashewHost ? (
+              <>
+                <div className="relative shrink-0 transition-transform group-hover:scale-105">
+                  <CashewTraceLogo className="h-8 sm:h-10 w-auto" />
+                </div>
+                <div className="hidden sm:block shrink-0">
+                  <span className="inline-block px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-2xs whitespace-nowrap">
+                    EUDR & Cashew GI
+                  </span>
+                </div>
+              </>
+            ) : (
+              <>
+                {/* 1. MAYANY Enterprise Logo FIRST */}
+                <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                  <img
+                    src="/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg"
+                    alt="MAYANY Enterprise"
+                    className="h-10 sm:h-12 md:h-13.5 w-10 sm:w-12 md:w-13.5 rounded-full object-cover ring-2 ring-amber-400 shadow-md shrink-0 transition-transform group-hover:scale-105"
+                  />
+                  <div className="text-left">
+                    <span className="font-extrabold text-xs sm:text-sm md:text-base tracking-tight text-slate-900 block leading-tight whitespace-nowrap">
+                      MAYANY Enterprise
+                    </span>
+                    <span className="text-[9px] sm:text-[10px] md:text-xs text-amber-700 font-bold uppercase tracking-wider block">
+                      Artisan Agro-Food
+                    </span>
+                  </div>
+                </div>
 
-            {/* "powered by" connector */}
-            <div className="flex items-center px-0.5 sm:px-1 text-slate-500 shrink-0">
-              <span className="text-[11px] sm:text-xs md:text-sm font-semibold text-slate-500 font-sans tracking-tight">
-                powered by
-              </span>
-            </div>
+                {/* "powered by" connector */}
+                <div className="flex items-center px-0.5 sm:px-1 text-slate-500 shrink-0">
+                  <span className="text-[11px] sm:text-xs md:text-sm font-semibold text-slate-500 font-sans tracking-tight whitespace-nowrap">
+                    powered by
+                  </span>
+                </div>
 
-            {/* 2. CashewTrace Logo SECOND */}
-            <div className="relative shrink-0 transition-transform group-hover:scale-105">
-              <CashewTraceLogo className="h-7 sm:h-9 md:h-10 w-auto" />
-            </div>
+                {/* 2. CashewTrace Logo SECOND */}
+                <div className="relative shrink-0 transition-transform group-hover:scale-105">
+                  <CashewTraceLogo className="h-7 sm:h-9 md:h-10 w-auto" />
+                </div>
 
-            {/* EUDR & CS 001 */}
-            <div className="hidden sm:block shrink-0">
-              <span className="inline-block px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-2xs whitespace-nowrap">
-                EUDR & CS 001
-              </span>
-            </div>
+                {/* EUDR & CS 001 */}
+                <div className="hidden sm:block shrink-0">
+                  <span className="inline-block px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-2xs whitespace-nowrap">
+                    EUDR & CS 001
+                  </span>
+                </div>
+              </>
+            )}
           </button>
         </div>
 
@@ -276,36 +291,38 @@ export default function EcosystemHeader({
             4. Language selector (last one)
             Arranged in 2 neat rows on mobile screens to comfortably fit cellphones without clipping!
         */}
-        <div className="flex flex-col sm:flex-row items-center justify-end gap-2 sm:gap-2.5 md:gap-3 w-full lg:w-auto shrink-0">
+        <div className="flex flex-col sm:flex-row items-center justify-end gap-2 sm:gap-2.5 md:gap-3 w-full xl:w-auto shrink-0">
 
-          {/* Row 1 on mobile: cashewtrace.com & Mayany Enterprise FB (Full Name) */}
+          {/* Row 1 on mobile: cross-site link & Facebook */}
           <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-            {/* 1. Direct Website Quick Link (next to EUDR & CS 001) */}
+            {/* 1. Direct Website Quick Link */}
             <a
-              href="https://cashewtrace.com"
+              href={isCashewHost ? 'https://mayanyenterprise.com' : 'https://cashewtrace.com'}
               target="_blank"
               rel="noopener noreferrer"
               id="header-website-link"
               className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-950 text-xs sm:text-sm font-bold shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer font-mono whitespace-nowrap"
-              title="cashewtrace.com • CashewTrace Official Platform"
+              title={isCashewHost ? 'mayanyenterprise.com • Mayany Enterprise Store' : 'cashewtrace.com • CashewTrace Official Platform'}
             >
               <CashewTraceIcon className="w-4.5 h-4.5 sm:w-5.5 sm:h-5.5 shrink-0" />
               <span className="font-extrabold tracking-tight text-emerald-950 text-xs sm:text-sm">
-                cashewtrace.com
+                {isCashewHost ? 'mayanyenterprise.com' : 'cashewtrace.com'}
               </span>
             </a>
 
-            {/* 2. Direct Mayany Enterprise Facebook Page Link (FULL NAME) */}
+            {/* 2. Official Facebook Page Link */}
             <a
               href="https://www.facebook.com/share/p/18sWyRnWDV/"
               target="_blank"
               rel="noopener noreferrer"
               id="header-facebook-link"
               className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 hover:text-blue-950 text-xs sm:text-sm font-bold shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
-              title={isFrench ? 'Page Facebook Officielle MAYANY Enterprise' : isJapanese ? 'マヤン・エンタープライズ公式Facebook' : isKorean ? '마얀 엔터프라이즈 공식 페이스북 (MAYANY Enterprise Facebook)' : isKhmer ? 'ទំព័រ Facebook ផ្លូវការ MAYANY Enterprise' : 'MAYANY Enterprise Official Facebook'}
+              title={isCashewHost ? 'CashewTrace Official Facebook Page' : (isFrench ? 'Page Facebook Officielle MAYANY Enterprise' : isJapanese ? 'マヤン・エンタープライズ公式Facebook' : isKorean ? '마얀 엔터프라이즈 공식 페이스북 (MAYANY Enterprise Facebook)' : isKhmer ? 'ទំព័រ Facebook ផ្លូវការ MAYANY Enterprise' : 'MAYANY Enterprise Official Facebook')}
             >
               <Facebook className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-blue-600 shrink-0" />
-              <span className="font-bold text-xs sm:text-sm">Mayany Enterprise FB</span>
+              <span className="font-bold text-xs sm:text-sm">
+                {isCashewHost ? 'CashewTrace FB' : 'Mayany Enterprise FB'}
+              </span>
             </a>
           </div>
 

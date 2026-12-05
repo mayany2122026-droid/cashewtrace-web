@@ -291,40 +291,6 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
             </div>
           </div>
 
-          {/* OFFICIAL MAYANY ENTERPRISE PRODUCT & STORE CALLOUT */}
-          <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 border-2 border-amber-400/60 p-5 sm:p-6 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-5 shadow-2xl text-left">
-            <div className="space-y-2 max-w-xl">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 bg-amber-400 text-slate-950 text-[11px] font-black uppercase tracking-wider rounded-full shadow-xs">
-                  🛍️ ហាងកសិផល Mayany Enterprise
-                </span>
-                <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 text-[11px] font-bold rounded-full border border-emerald-500/40">
-                  {t('តម្លៃច្បាស់លាស់ & កុម្ម៉ង់ផ្ទាល់', 'Transparent Prices & Direct Order')}
-                </span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-black text-white font-sans">
-                {t('បញ្ជាទិញកសិផលកែច្នៃ Mayany • ម្រេចកំពត GI & ម្សៅស្វាយចន្ទីសុទ្ធ', 'Order Mayany Products: GI Kampot Pepper & Pure Cashew Flour')}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
-                {t(
-                  'សម្រាប់អតិថិជន និងវិនិយោគិនអន្តរជាតិ (កូរ៉េ អង់គ្លេស និងអាស៊ាន)៖ អាចពិនិត្យតម្លៃផលិតផលគ្រប់មុខជា USD, KRW (₩), GBP (£) និង KHR (៛) រួចចុចកុម្ម៉ង់ទិញតាម WhatsApp ឬតាមប្រព័ន្ធផ្ទាល់បានភ្លាមៗ។',
-                  'For retail customers, Korean venture investors, and UK diplomatic/commercial buyers: View transparent prices in USD, KRW (₩), GBP (£), and KHR (៛). Order via instant WhatsApp or direct order desk!'
-                )}
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('store')}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition-all shadow-lg hover:shadow-amber-400/30 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>{t('🛒 ចូលទៅកាន់ហាងទំនិញ & កុម្ម៉ង់', '🛒 Open Store & Order Now')}</span>
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          </div>
-
           {/* CASHEW FARM OWNER (CFO) APP CALLOUT — CASHEW GI & EUDR INPUT LOGGING */}
           <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 border-2 border-emerald-400/70 p-5 sm:p-6 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-5 shadow-2xl text-left">
             <div className="space-y-2 max-w-xl">
@@ -384,6 +350,34 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
                 className="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs transition-all shadow-md hover:shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{t('🎬 ចាប់ផ្តើមវីដេអូ & ចុះឈ្មោះ', '🎬 Start Video & Onboarding')}</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+
+          {/* PARTNER STORE LINK: MAYANY ENTERPRISE */}
+          <div className="bg-slate-900/90 border border-amber-400/40 p-4 sm:p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 text-left">
+            <div className="space-y-1 max-w-xl">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="px-2.5 py-0.5 bg-amber-400/20 text-amber-300 text-[10px] font-black uppercase tracking-wider rounded-full border border-amber-400/40">
+                  🛍️ {t('ដៃគូហាងកសិផល Mayany Enterprise', 'Partner Storefront: Mayany Enterprise')}
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-200 font-sans font-semibold">
+                {t(
+                  'បញ្ជាទិញកសិផលកែច្នៃ Mayany (ម្រេចកំពត GI, ម្សៅស្វាយចន្ទី និងទឹកដោះគោស្វាយចន្ទី) នៅលើគេហទំព័រហាងទំនិញផ្ទាល់។',
+                  'Looking to order finished Mayany retail products (Kampot Pepper GI, Cashew Flour & Cashew Milk)? Visit the official storefront.'
+                )}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
+              <button
+                type="button"
+                onClick={() => onNavigate('store')}
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>{t('🛒 បើកហាងទំនិញ Mayany Store', '🛒 Open Mayany Store')}</span>
                 <ArrowRight size={14} />
               </button>
             </div>
@@ -690,20 +684,20 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
 
           <div className="flex flex-wrap items-center gap-2.5">
             <a
-              href="tel:+855887712862"
+              href="tel:+85561734415"
               className="bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs font-sans transition-all flex items-center gap-2 shadow-lg cursor-pointer"
             >
               <Phone size={15} />
-              <span>+855 88 771 2862</span>
+              <span>+855 61 734 415</span>
             </a>
             <a
-              href="https://t.me/+855887712862"
+              href="https://t.me/+85561734415"
               target="_blank"
               rel="noreferrer"
               className="bg-sky-600 hover:bg-sky-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs font-sans transition-all flex items-center gap-2 shadow-lg cursor-pointer"
             >
               <Send size={15} />
-              <span>Telegram: +855 88 771 2862</span>
+              <span>Telegram: +855 61 734 415</span>
             </a>
           </div>
         </div>
@@ -746,35 +740,35 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
                 </div>
                 <div>
                   <span className="text-[10px] font-sans uppercase text-slate-400">{t('ទូរស័ព្ទ & ទំនាក់ទំនង', 'Direct Hotline')}</span>
-                  <h4 className="text-sm font-bold text-white font-mono">+855 88 771 2862</h4>
+                  <h4 className="text-sm font-bold text-white font-mono">+855 61 734 415</h4>
                   <p className="text-[11px] text-slate-400 font-sans">ទូរស័ព្ទ • WhatsApp • Telegram</p>
                 </div>
               </div>
               <div className="pt-2 border-t border-slate-800 text-xs text-slate-300 space-y-2 font-sans">
                 <div className="flex items-center gap-2">
                   <Phone size={13} className="text-emerald-400 shrink-0" />
-                  <a href="tel:+855887712862" className="hover:underline text-slate-200 text-[11px]">
-                    <strong className="font-mono">+855 88 771 2862</strong>
+                  <a href="tel:+85561734415" className="hover:underline text-slate-200 text-[11px]">
+                    <strong className="font-mono">+855 61 734 415</strong>
                   </a>
                 </div>
                 <div className="flex items-center gap-2">
                   <MessageCircle size={13} className="text-emerald-400 shrink-0" />
-                  <a href="https://wa.me/855887712862" target="_blank" rel="noopener noreferrer" className="hover:underline text-emerald-300 text-[11px] flex items-center gap-1">
+                  <a href="https://wa.me/85561734415" target="_blank" rel="noopener noreferrer" className="hover:underline text-emerald-300 text-[11px] flex items-center gap-1">
                     <span>WhatsApp: </span>
-                    <strong className="font-mono">+855 88 771 2862</strong>
+                    <strong className="font-mono">+855 61 734 415</strong>
                   </a>
                 </div>
                 <div className="flex items-center gap-2">
                   <Send size={13} className="text-sky-400 shrink-0" />
-                  <a href="https://t.me/+855887712862" target="_blank" rel="noopener noreferrer" className="hover:underline text-sky-300 text-[11px] flex items-center gap-1">
+                  <a href="https://t.me/+85561734415" target="_blank" rel="noopener noreferrer" className="hover:underline text-sky-300 text-[11px] flex items-center gap-1">
                     <span>Telegram: </span>
-                    <strong className="font-mono">+855 88 771 2862</strong>
+                    <strong className="font-mono">+855 61 734 415</strong>
                   </a>
                 </div>
               </div>
             </div>
             <div className="pt-2 text-[10px] text-slate-500 font-mono border-t border-slate-800/60">
-              Available 24/7 for Inquiries
+              CashewTrace & CFO Field Desk
             </div>
           </div>
 
@@ -808,14 +802,14 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
                 </div>
                 <div className="flex items-center gap-2 pt-0.5">
                   <Mail size={13} className="text-sky-400 shrink-0" />
-                  <a href="mailto:mayany@mayanyenterprise.com" className="hover:underline text-sky-300 font-mono text-[11px] truncate">
-                    <span>mayany@mayanyenterprise.com</span>
+                  <a href="mailto:mayany@cashewtrace.com" className="hover:underline text-sky-300 font-mono text-[11px] truncate">
+                    <span>mayany@cashewtrace.com</span>
                   </a>
                 </div>
               </div>
             </div>
             <div className="pt-2 text-[10px] text-slate-400 font-mono border-t border-slate-800/60 truncate">
-              facebook.com/share/p/18sWyRnWDV/
+              CashewTrace Platform Updates
             </div>
           </div>
 
@@ -848,20 +842,19 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
                     <ExternalLink size={12} className="text-slate-400 group-hover:text-white shrink-0" />
                   </a>
                 </div>
-                {/* Vercel Web App */}
+                {/* Direct CFO Field App */}
                 <div>
-                  <a
-                    href="https://cashew-trace.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 hover:text-sky-200 transition-all text-xs font-mono group cursor-pointer"
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('farmer')}
+                    className="w-full inline-flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 hover:text-amber-200 transition-all text-xs font-mono group cursor-pointer"
                   >
-                    <span className="flex items-center gap-2">
-                      <Tag size={13} className="text-sky-400" />
-                      <span className="font-semibold truncate">cashew-trace.vercel.app</span>
+                    <span className="flex items-center gap-2 truncate">
+                      <span>🌾</span>
+                      <span className="font-semibold truncate">cashewtrace.com/?project=farmer</span>
                     </span>
-                    <ExternalLink size={12} className="text-slate-400 group-hover:text-white shrink-0" />
-                  </a>
+                    <ArrowRight size={12} className="text-slate-400 group-hover:text-white shrink-0" />
+                  </button>
                 </div>
               </div>
             </div>
@@ -907,22 +900,21 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
               <ExternalLink size={11} className="opacity-75" />
             </a>
 
-            {/* Direct Vercel App Button */}
-            <a
-              href="https://cashew-trace.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 hover:text-sky-200 font-bold text-xs font-mono transition cursor-pointer flex items-center gap-1.5 border border-slate-700"
-              title="cashew-trace.vercel.app"
+            {/* Direct CFO App Button */}
+            <button
+              type="button"
+              onClick={() => onNavigate('farmer')}
+              className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-amber-200 font-bold text-xs font-mono transition cursor-pointer flex items-center gap-1.5 border border-slate-700"
+              title="Open CashewTrace CFO Field App"
             >
-              <Tag size={13} />
-              <span>cashew-trace.vercel.app</span>
-              <ExternalLink size={11} className="opacity-75" />
-            </a>
+              <span>🌾</span>
+              <span>CFO App</span>
+              <ArrowRight size={11} className="opacity-75" />
+            </button>
 
             {/* WhatsApp Button */}
             <a
-              href="https://wa.me/855887712862"
+              href="https://wa.me/85561734415"
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs transition cursor-pointer flex items-center gap-1.5"
@@ -933,20 +925,20 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
 
             {/* Email Button */}
             <a
-              href="mailto:mayany@mayanyenterprise.com?subject=Mayany%20Enterprise%20Cashew%20Inquiry"
+              href="mailto:mayany@cashewtrace.com?subject=CashewTrace%20Platform%20Inquiry"
               className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition cursor-pointer flex items-center gap-1.5 border border-slate-700"
             >
               <Mail size={13} />
-              <span>Email</span>
+              <span>mayany@cashewtrace.com</span>
             </a>
 
             {/* Phone Hotline Button */}
             <a
-              href="tel:+855887712862"
+              href="tel:+85561734415"
               className="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition cursor-pointer flex items-center gap-1.5"
             >
               <Phone size={13} />
-              <span>+855 88 771 2862</span>
+              <span>+855 61 734 415</span>
             </a>
           </div>
         </div>
