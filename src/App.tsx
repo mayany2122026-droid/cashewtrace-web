@@ -21,7 +21,6 @@ import AppGreetingScreen from './components/AppGreetingScreen';
 import UnifiedSectorOnboardingModal from './components/UnifiedSectorOnboardingModal';
 import MobileAppInstallModal from './components/MobileAppInstallModal';
 import CloudflareDeployModal from './components/CloudflareDeployModal';
-import TraceabilityHaccpPortal from './components/TraceabilityHaccpPortal';
 
 // Data & Services
 import cleanSheetDataRaw from './data/clean_sheet_data.json';
@@ -145,7 +144,11 @@ function CashewTraceEcosystem() {
     }
 
     const requestedProject = projectParam;
-    if (requestedProject && ALL_PROJECTS.some((p) => p.id === requestedProject)) {
+    if (
+      requestedProject &&
+      requestedProject !== 'traceability' &&
+      ALL_PROJECTS.some((p) => p.id === requestedProject)
+    ) {
       setCurrentProject(requestedProject);
     } else if (modeParam === 'farmer') {
       setCurrentProject('farmer');
@@ -370,9 +373,6 @@ function CashewTraceEcosystem() {
 
         {/* 11. Social Media & Farmer Quotes Hub */}
         {currentProject === 'social' && <SocialContentScheduler />}
-
-        {/* 12. DamDoh CSV Bridge, Shelling Mass-Balance & Mayany HACCP Portal */}
-        {currentProject === 'traceability' && <TraceabilityHaccpPortal />}
       </main>
 
       {/* Mandatory Sign-In Modal (Name & Telephone Number) */}
