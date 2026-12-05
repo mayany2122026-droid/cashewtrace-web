@@ -108,11 +108,14 @@ export interface MangoPilotRecord {
   farmId: string;
   gpsLatitude: number;
   gpsLongitude: number;
+  farmArea: number;
+  perimeterMeters?: number;
+  plotAreaSqm?: number;
+  polygonGeoJson?: string;
   province: string;
   district: string;
   commune: string;
   village: string;
-  farmArea: number;
 
   // Level 3: Plot Details
   plotId: string;
@@ -273,3 +276,123 @@ export type ContainerType =
   | 'bulk-sack-10kg'
   | 'bulk-sack-20kg'
   | string;
+
+export interface DamdohFarmLot {
+  id: string;
+  farm_id: string;
+  trace_lot_code: string;
+  farmer_id: string;
+  farmer_name: string;
+  farmer_gender: 'Male' | 'Female' | 'Other';
+  province: string;
+  district: string;
+  commune_village: string;
+  gps_latitude: number;
+  gps_longitude: number;
+  polygon_boundary_coordinates: string;
+  eudr_deforestation_status: string;
+  deforestation_risk_score: number;
+  farm_size_hectares: number;
+  farm_size_m2: number;
+  crop_item: string;
+  crop_variety: string;
+  tree_count: number;
+  planting_date: string;
+  input_spray_dates: string;
+  input_treatment_summary: string;
+  zero_chemical_synthetic_verified: boolean;
+  harvest_date: string;
+  harvest_weight_kg: number;
+  remaining_rcn_kg: number;
+  quality_grade: string;
+  nut_count_per_kg: number;
+  outturn_rate_lbs: number;
+  moisture_pct: number;
+  farm_gate_collector: string;
+  handshake_transaction_id: string;
+  factory_intake_batch_id: string;
+  sha256_digital_seal: string;
+  qr_verification_url: string;
+  source_platform: 'DamDoh' | 'CashewTrace Direct';
+  imported_at: number;
+}
+
+export interface DamdohSprayLog {
+  id: string;
+  log_id: string;
+  farm_id: string;
+  farmer_name: string;
+  application_date: string;
+  growth_stage: string;
+  treatment_category: string;
+  product_or_brew_name: string;
+  active_botanical_component: string;
+  application_quantity: number;
+  unit: string;
+  dilution_ratio: string;
+  target_pest_or_condition: string;
+  weather_conditions: string;
+  applicator_name: string;
+  haccp_chemical_residue_risk: string;
+  eudr_organic_standard_status: string;
+  imported_at: number;
+}
+
+export interface ProcessorLotAllocation {
+  farm_lot_id: string;
+  trace_lot_code: string;
+  farm_id: string;
+  farmer_name: string;
+  allocated_rcn_kg: number;
+  outturn_rate_lbs: number;
+  expected_kernel_pct: number;
+  max_kernel_kg: number;
+}
+
+export interface ProcessorShellingBatch {
+  id: string;
+  batch_id: string;
+  processor_name: string;
+  processor_location: string;
+  shelling_date: string;
+  operator_name: string;
+  source_allocations: ProcessorLotAllocation[];
+  total_rcn_input_kg: number;
+  weighted_expected_yield_pct: number;
+  verified_max_kernels_kg: number;
+  ww180_kg: number;
+  ww240_kg: number;
+  broken_kg: number;
+  shells_testa_kg: number;
+  total_kernel_output_kg: number;
+  actual_yield_pct: number;
+  remaining_ww180_kg: number;
+  remaining_ww240_kg: number;
+  remaining_broken_kg: number;
+  mass_balance_status: 'VERIFIED' | 'EXCEEDED_HOLD';
+  notes: string;
+  created_at: number;
+}
+
+export interface HaccpReceivingInspection {
+  id: string;
+  inspection_id: string;
+  receiving_date: string;
+  processor_batch_id: string;
+  processor_name: string;
+  kernel_grade: 'WW180' | 'WW240' | 'Broken';
+  received_kg: number;
+  moisture_pct: number;
+  aflatoxin_visual_check: 'PASS_ZERO_MOLD' | 'HOLD_SUSPECT';
+  foreign_matter_check: 'PASS_CLEAN' | 'HOLD_RECLEAN';
+  packaging_integrity: 'SEALED_FOOD_GRADE' | 'DAMAGED';
+  haccp_decision: 'ACCEPTED' | 'QUARANTINE_HOLD';
+  target_sku_id: string;
+  target_sku_ean13: string;
+  target_sku_name: string;
+  roasting_lot_code: string;
+  inspector_name: string;
+  source_trace_lot_codes: string[];
+  source_farmer_names: string[];
+  created_at: number;
+}
