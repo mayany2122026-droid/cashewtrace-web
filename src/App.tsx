@@ -21,18 +21,40 @@ import AppGreetingScreen from './components/AppGreetingScreen';
 import UnifiedSectorOnboardingModal from './components/UnifiedSectorOnboardingModal';
 import MobileAppInstallModal from './components/MobileAppInstallModal';
 import CloudflareDeployModal from './components/CloudflareDeployModal';
+import TraceabilityHaccpPortal from './components/TraceabilityHaccpPortal';
 
 // Data & Services
 import cleanSheetDataRaw from './data/clean_sheet_data.json';
 import { CleanSheetData } from './types';
 import { seedDatabaseIfNeeded } from './lib/firebaseService';
 
+function getDefaultProjectForHost(): string {
+  if (typeof window === 'undefined') return 'store';
+  const host = window.location.hostname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  if (
+    params.get('mode') === 'mayany' ||
+    params.get('project') === 'store' ||
+    params.get('store') === '1' ||
+    params.get('shop') === '1'
+  ) {
+    return 'store';
+  }
+  if (params.get('mode') === 'farmer' || host.startsWith('app.')) {
+    return 'farmer';
+  }
+  if (host.includes('cashewtrace') && !host.includes('mayanyenterprise')) {
+    return 'home';
+  }
+  return 'store';
+}
+
 function CashewTraceEcosystem() {
   const { isKhmer } = useLanguage();
   const [data, setData] = useState<CleanSheetData>(cleanSheetDataRaw as unknown as CleanSheetData);
   
-  // Default to Mayany Store as requested by the user
-  const [currentProject, setCurrentProject] = useState<string>('store');
+  // Domain-aware default: mayanyenterprise.com -> Store, cashewtrace.com -> CashewTrace Home, app.cashewtrace.com -> CFO App
+  const [currentProject, setCurrentProject] = useState<string>(() => getDefaultProjectForHost());
   const [selectedBatchId, setSelectedBatchId] = useState<string>(data.batches[0]?.batch_id || 'B001');
 
   // Cloudflare deploy & clean site zip download modal
@@ -125,6 +147,10 @@ function CashewTraceEcosystem() {
     const requestedProject = projectParam;
     if (requestedProject && ALL_PROJECTS.some((p) => p.id === requestedProject)) {
       setCurrentProject(requestedProject);
+    } else if (modeParam === 'farmer') {
+      setCurrentProject('farmer');
+    } else {
+      setCurrentProject(getDefaultProjectForHost());
     }
 
     const storedSession = localStorage.getItem('cashewtrace_user_session');
@@ -137,16 +163,6 @@ function CashewTraceEcosystem() {
         console.warn('Error reading stored session:', e);
       }
     }
-
-    // Check if visitor arrived from mayanyenterprise.com or explicit store param
-    const isFromMayany = 
-      typeof window !== 'undefined' && 
-      (window.location.hostname.includes('mayanyenterprise') ||
-       document.referrer.includes('mayanyenterprise') ||
-       params.get('mode') === 'mayany' ||
-       params.get('project') === 'store' ||
-       params.get('store') === '1' ||
-       params.get('shop') === '1');
 
     // Secret shortcut or URL param for owner: ?deploy=1 or Ctrl+Shift+D
     if (params.get('deploy') === '1' || params.get('deploy') === 'true') {
@@ -168,7 +184,9 @@ function CashewTraceEcosystem() {
     setCurrentProject(projectId);
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
-      if (projectId === 'store') {
+      const hostDefault = getDefaultProjectForHost();
+      url.searchParams.delete('mode');
+      if (projectId === hostDefault) {
         url.searchParams.delete('project');
         url.searchParams.delete('tab');
       } else {
@@ -183,19 +201,14 @@ function CashewTraceEcosystem() {
   const handleSignInSuccess = (profile: UserProfile) => {
     setUserSession(profile);
     setIsSignInModalOpen(false);
-    setCurrentProject('store');
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('project');
-      url.searchParams.delete('tab');
-      window.history.replaceState({}, '', url.toString());
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    const nextProject = pendingProjectId || getDefaultProjectForHost();
+    handleSelectProject(nextProject);
     setPendingProjectId(null);
   };
 
   // Sign out / switch user
   const handleSignOut = () => {
+    const defaultProject = getDefaultProjectForHost();
     if (typeof window !== 'undefined') {
       localStorage.removeItem('cashewtrace_user_session');
       localStorage.removeItem('cashewtrace_user_name');
@@ -203,10 +216,11 @@ function CashewTraceEcosystem() {
       const url = new URL(window.location.href);
       url.searchParams.delete('project');
       url.searchParams.delete('tab');
+      url.searchParams.delete('mode');
       window.history.replaceState({}, '', url.toString());
     }
     setUserSession(null);
-    setCurrentProject('store');
+    setCurrentProject(defaultProject);
   };
 
   // Active batch for Passport & Inventory
@@ -356,6 +370,9 @@ function CashewTraceEcosystem() {
 
         {/* 11. Social Media & Farmer Quotes Hub */}
         {currentProject === 'social' && <SocialContentScheduler />}
+
+        {/* 12. DamDoh CSV Bridge, Shelling Mass-Balance & Mayany HACCP Portal */}
+        {currentProject === 'traceability' && <TraceabilityHaccpPortal />}
       </main>
 
       {/* Mandatory Sign-In Modal (Name & Telephone Number) */}
@@ -424,18 +441,65 @@ function CashewTraceEcosystem() {
         onClose={() => setIsDeployModalOpen(false)}
       />
 
-      {/* Floating Direct ZIP Download Pill (Hidden from public view) */}
-      <div className="hidden" aria-hidden="true">
-        <button
-          type="button"
-          onClick={() => setIsDeployModalOpen(true)}
-          id="floating-zip-download-btn"
-          className="hidden"
-          title="Download website ZIP archive for Cloudflare Pages or IONOS"
-        >
-          <span>📥 Download Site (.zip)</span>
-        </button>
+      {/* Developer-only bottom download bar (never shown on live mayanyenterprise.com / cashewtrace.com domains unless ?deploy=1) */}
+      {typeof window !== 'undefined' &&
+        (window.location.search.includes('deploy=1') ||
+          (!window.location.hostname.includes('mayanyenterprise') &&
+            !window.location.hostname.includes('cashewtrace'))) && (
+      <div className="fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 backdrop-blur-md border-t-2 border-emerald-500 py-2.5 px-4 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-white">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="text-xl shrink-0">📦</span>
+          <div className="text-xs truncate">
+            <span className="font-extrabold text-amber-300">
+              កញ្ចប់រូបថត & កូដថ្មីទាំង ៩ មុខ (3.7 MB Source Package):
+            </span>
+            <span className="text-slate-300 ml-1.5 hidden sm:inline">
+              ទាញយកហើយពន្លា (Extract All) រួចទម្លាក់ចូល GitHub
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          <a
+            href="/github-source-update.zip"
+            download="github-source-update.zip"
+            className="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs rounded-xl shadow-lg transition-transform active:scale-95 flex items-center gap-1.5 cursor-pointer ring-2 ring-emerald-300"
+            title="Under GitHub 25MB limit - contains full code & 9 packaging photos"
+          >
+            <span>📥</span>
+            <span>ទាញយក github-source-update.zip (៤.៥ MB)</span>
+          </a>
+
+          <a
+            href="/code-only-update.zip"
+            download="code-only-update.zip"
+            className="px-3.5 py-2 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-bold text-xs rounded-xl shadow-md transition-transform active:scale-95 flex items-center gap-1.5 cursor-pointer"
+            title="Ultra-lightweight code package (1.0 MB)"
+          >
+            <span>⚡</span>
+            <span>code-only-update.zip (១.០ MB)</span>
+          </a>
+
+          <a
+            href="/MayanyStore.tsx"
+            download="MayanyStore.tsx"
+            className="px-3 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl shadow-sm transition-transform active:scale-95 flex items-center gap-1.5 cursor-pointer"
+            title="Download the single file with updated prices"
+          >
+            <span>📄</span>
+            <span>MayanyStore.tsx</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsDeployModalOpen(true)}
+            className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 transition cursor-pointer"
+          >
+            <span>🚀 ការណែនាំ</span>
+          </button>
+        </div>
       </div>
+      )}
     </div>
   );
 }
