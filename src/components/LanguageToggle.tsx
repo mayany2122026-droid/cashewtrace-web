@@ -6,11 +6,13 @@ interface LanguageToggleProps {
   className?: string;
   variant?: 'pill' | 'compact' | 'header' | 'footer';
   showLabel?: boolean;
+  twoLanguagesOnly?: boolean;
 }
 
 export const LanguageToggle: React.FC<LanguageToggleProps> = ({ 
   className = '',
-  variant = 'compact'
+  variant = 'compact',
+  twoLanguagesOnly = false
 }) => {
   const { language, setLanguage, currentLanguageMeta } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
@@ -30,6 +32,13 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [isOpen]);
+
+  // Normalize unsupported languages when twoLanguagesOnly (Khmer & English) is active
+  useEffect(() => {
+    if (twoLanguagesOnly && (language === 'fr' || language === 'ko' || language === 'ja')) {
+      setLanguage('en');
+    }
+  }, [twoLanguagesOnly, language, setLanguage]);
 
   const handleSelectLanguage = (code: AppLanguage) => {
     setLanguage(code);
@@ -78,49 +87,55 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
         </button>
 
         {/* 3. French */}
-        <button
-          type="button"
-          onClick={() => handleSelectLanguage('fr')}
-          className={`px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1 cursor-pointer ${
-            isFr 
-              ? 'bg-emerald-700 text-white shadow-xs' 
-              : 'text-slate-600 hover:text-slate-950 hover:bg-white/60'
-          }`}
-          title="Français (Francophonie & Europe)"
-        >
-          <span className="text-sm">🇫🇷</span>
-          <span className="font-semibold text-xs">FR</span>
-        </button>
+        {!twoLanguagesOnly && (
+          <button
+            type="button"
+            onClick={() => handleSelectLanguage('fr')}
+            className={`px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1 cursor-pointer ${
+              isFr 
+                ? 'bg-emerald-700 text-white shadow-xs' 
+                : 'text-slate-600 hover:text-slate-950 hover:bg-white/60'
+            }`}
+            title="Français (Francophonie & Europe)"
+          >
+            <span className="text-sm">🇫🇷</span>
+            <span className="font-semibold text-xs">FR</span>
+          </button>
+        )}
 
         {/* 4. Korean */}
-        <button
-          type="button"
-          onClick={() => handleSelectLanguage('ko')}
-          className={`px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1 cursor-pointer ${
-            isKo 
-              ? 'bg-emerald-700 text-white shadow-xs' 
-              : 'text-slate-600 hover:text-slate-950 hover:bg-white/60'
-          }`}
-          title="한국어 (Korean)"
-        >
-          <span className="text-sm">🇰🇷</span>
-          <span className="font-semibold text-xs">한국어</span>
-        </button>
+        {!twoLanguagesOnly && (
+          <button
+            type="button"
+            onClick={() => handleSelectLanguage('ko')}
+            className={`px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1 cursor-pointer ${
+              isKo 
+                ? 'bg-emerald-700 text-white shadow-xs' 
+                : 'text-slate-600 hover:text-slate-950 hover:bg-white/60'
+            }`}
+            title="한국어 (Korean)"
+          >
+            <span className="text-sm">🇰🇷</span>
+            <span className="font-semibold text-xs">한국어</span>
+          </button>
+        )}
 
         {/* 5. Japanese */}
-        <button
-          type="button"
-          onClick={() => handleSelectLanguage('ja')}
-          className={`px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1 cursor-pointer ${
-            isJa 
-              ? 'bg-emerald-700 text-white shadow-xs' 
-              : 'text-slate-600 hover:text-slate-950 hover:bg-white/60'
-          }`}
-          title="日本語 (Japanese)"
-        >
-          <span className="text-sm">🇯🇵</span>
-          <span className="font-semibold text-xs">日本語</span>
-        </button>
+        {!twoLanguagesOnly && (
+          <button
+            type="button"
+            onClick={() => handleSelectLanguage('ja')}
+            className={`px-2 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1 cursor-pointer ${
+              isJa 
+                ? 'bg-emerald-700 text-white shadow-xs' 
+                : 'text-slate-600 hover:text-slate-950 hover:bg-white/60'
+            }`}
+            title="日本語 (Japanese)"
+          >
+            <span className="text-sm">🇯🇵</span>
+            <span className="font-semibold text-xs">日本語</span>
+          </button>
+        )}
       </div>
 
       {/* Mobile Compact Dropdown Trigger */}
@@ -144,7 +159,10 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
               Langue / Language / ភាសា
             </div>
             <div className="space-y-0.5">
-              {SUPPORTED_LANGUAGES.map((lang) => (
+              {(twoLanguagesOnly
+                ? SUPPORTED_LANGUAGES.filter((l) => l.code === 'km' || l.code === 'en')
+                : SUPPORTED_LANGUAGES
+              ).map((lang) => (
                 <button
                   key={lang.code}
                   type="button"

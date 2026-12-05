@@ -312,7 +312,7 @@ export default function EcosystemHeader({
 
             {/* 2. Official Facebook Page Link */}
             <a
-              href="https://www.facebook.com/share/p/18sWyRnWDV/"
+              href={isCashewHost ? 'https://www.facebook.com/share/1CZr4VtgXS/' : 'https://www.facebook.com/share/p/18sWyRnWDV/'}
               target="_blank"
               rel="noopener noreferrer"
               id="header-facebook-link"
@@ -326,25 +326,27 @@ export default function EcosystemHeader({
             </a>
           </div>
 
-          {/* Row 2 on mobile: Purchase Order button & Language Selector */}
+          {/* Row 2 on mobile: Purchase Order button (mayanyenterprise.com only) & Language Selector */}
           <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-            {/* 3. Mayany Store & Purchase Order Quick Action Button */}
-            <button
-              type="button"
-              id="header-store-quick-btn"
-              onClick={() => {
-                if (currentProject !== 'store') {
-                  onSelectProject('store');
-                } else {
-                  window.scrollTo({ top: 460, behavior: 'smooth' });
-                }
-              }}
-              className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 sm:px-4.5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer whitespace-nowrap"
-              title={isFrench ? 'Commander les produits MAYANY Enterprise' : isJapanese ? 'マヤン・エンタープライズ商品のご注文' : isKorean ? '마얀 엔터프라이즈 상품 주문' : isKhmer ? 'កុម្ម៉ង់ទិញផលិតផល MAYANY Enterprise' : 'Order MAYANY Enterprise Products'}
-            >
-              <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-100 shrink-0" />
-              <span>{isFrench ? '🛍️ Boutique' : isJapanese ? '🛍️ ご注文' : isKorean ? '🛍️ 상품 주문' : isKhmer ? '🛍️ កុម្ម៉ង់ទិញ' : '🛍️ Shop'}</span>
-            </button>
+            {/* 3. Mayany Store & Purchase Order Quick Action Button (hidden on cashewtrace.com) */}
+            {!isCashewHost && (
+              <button
+                type="button"
+                id="header-store-quick-btn"
+                onClick={() => {
+                  if (currentProject !== 'store') {
+                    onSelectProject('store');
+                  } else {
+                    window.scrollTo({ top: 460, behavior: 'smooth' });
+                  }
+                }}
+                className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 sm:px-4.5 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+                title={isFrench ? 'Commander les produits MAYANY Enterprise' : isJapanese ? 'マヤン・エンタープライズ商品のご注文' : isKorean ? '마얀 엔터프라이즈 상품 주문' : isKhmer ? 'កុម្ម៉ង់ទិញផលិតផល MAYANY Enterprise' : 'Order MAYANY Enterprise Products'}
+              >
+                <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-100 shrink-0" />
+                <span>{isFrench ? '🛍️ Boutique' : isJapanese ? '🛍️ ご注文' : isKorean ? '🛍️ 상품 주문' : isKhmer ? '🛍️ កុម្ម៉ង់ទិញ' : '🛍️ Shop'}</span>
+              </button>
+            )}
 
             {/* 3b. CFO Field App Switcher (shown on cashewtrace.com or inside CashewTrace views only) */}
             {isCashewPlatformView && (
@@ -368,9 +370,12 @@ export default function EcosystemHeader({
               </button>
             )}
 
-            {/* 4. Language Selector (Last one) */}
+            {/* 4. Language Selector (Khmer & English on cashewtrace.com; 5 languages on mayanyenterprise.com) */}
             <div className="shrink-0">
-              <LanguageToggle variant="compact" />
+              <LanguageToggle
+                variant="compact"
+                twoLanguagesOnly={isCashewHost || currentProject === 'home' || currentProject === 'farmer'}
+              />
             </div>
           </div>
 
