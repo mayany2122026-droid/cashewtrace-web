@@ -14,6 +14,7 @@ import CashewTraceLogo, { CashewTraceIcon, CashewNutIcon } from './CashewTraceLo
 import UniversalSectorVideoGuide from './UniversalSectorVideoGuide';
 import VisualPictorialGuide from './VisualPictorialGuide';
 import AccessibleVoiceAssistant from './AccessibleVoiceAssistant';
+import WalkPerimeterMapper from './WalkPerimeterMapper';
 
 // Sample pre-configured Khmer farmer presets for 1-click testing
 const KHMER_FARMER_PRESETS = [
@@ -151,6 +152,9 @@ export default function FarmerPortal() {
   const [numTrees, setNumTrees] = useState<number | ''>(6000);
   const [farmArea, setFarmArea] = useState<number | ''>(30.0);
   const [gpsCoords, setGpsCoords] = useState<{ lat: number; lng: number }>({ lat: 12.7112, lng: 104.8887 });
+  const [perimeterMeters, setPerimeterMeters] = useState<number>(0);
+  const [plotAreaSqm, setPlotAreaSqm] = useState<number>(0);
+  const [polygonGeoJson, setPolygonGeoJson] = useState<string>('');
   const [isCapturingGps, setIsCapturingGps] = useState(false);
   const [trainingReceived, setTrainingReceived] = useState<string>('🎓 វគ្គបណ្តុះបណ្តាលបច្ចេកទេស៖ "ការកែច្នៃស្វាយចន្ទី" (Cashew Nut Processing Technical Training - 3 Days, CAC HQ)');
   
@@ -803,11 +807,18 @@ export default function FarmerPortal() {
       farmId: `FARM-KM-${Math.floor(100 + Math.random() * 900)}`,
       gpsLatitude: gpsCoords.lat,
       gpsLongitude: gpsCoords.lng,
+      farmArea: Number(farmArea) || 1.0,
+      ...(polygonGeoJson
+        ? {
+            perimeterMeters: Math.round(perimeterMeters),
+            plotAreaSqm: Math.round(plotAreaSqm),
+            polygonGeoJson: polygonGeoJson.slice(0, 4000),
+          }
+        : {}),
       province: cleanProvince,
       district: cleanDistrict,
       commune: cleanCommuneVillage,
       village: cleanCommuneVillage,
-      farmArea: Number(farmArea) || 1.0,
 
       plotId: 'PLOT-01',
       plotSize: Number(farmArea) || 1.0,
@@ -984,6 +995,9 @@ export default function FarmerPortal() {
       'GPS Latitude',
       'GPS Longitude',
       'Farm Area (Ha)',
+      'Perimeter (m)',
+      'Plot Area (m2)',
+      'GPS Polygon GeoJSON',
       'Total Trees',
       'Pruned Trees',
       'Log Date',
@@ -1023,6 +1037,9 @@ export default function FarmerPortal() {
       r.gpsLatitude ?? '',
       r.gpsLongitude ?? '',
       r.farmArea ?? '',
+      r.perimeterMeters ?? '',
+      r.plotAreaSqm ?? '',
+      r.polygonGeoJson || '',
       r.numTrees ?? '',
       r.pruningTrees ?? r.numTrees ?? '',
       r.fertilizerDate || r.landPrepDate || '',
@@ -1918,6 +1935,27 @@ export default function FarmerPortal() {
               <span>{isCapturingGps ? 'កំពុងចាប់ទីតាំង...' : 'ចាប់ទីតាំង GPS ឥឡូវ'}</span>
             </button>
           </div>
+
+          {/* Walk-the-Perimeter GPS Polygon Mapper (EUDR & DamDoh Boundary Size) */}
+          <WalkPerimeterMapper
+            centerGps={gpsCoords}
+            savedGeoJson={polygonGeoJson}
+            savedPerimeterMeters={perimeterMeters}
+            savedAreaSqm={plotAreaSqm}
+            farmerName={farmerName}
+            onApplyPolygon={(res) => {
+              setFarmArea(res.areaHectares);
+              setGpsCoords({ lat: res.centroidLat, lng: res.centroidLng });
+              setPerimeterMeters(res.perimeterMeters);
+              setPlotAreaSqm(res.areaSqm);
+              setPolygonGeoJson(res.polygonGeoJson);
+            }}
+            onClearPolygon={() => {
+              setPerimeterMeters(0);
+              setPlotAreaSqm(0);
+              setPolygonGeoJson('');
+            }}
+          />
         </div>
 
         {/* Section 2: Off-Season Farm Practices */}
@@ -2345,7 +2383,10 @@ export default function FarmerPortal() {
                       </div>
                       <div>
                         <span className="text-slate-400 block text-[10px]">ដើម/ផ្ទៃដី:</span>
-                        <span>{r.numTrees} ដើម ({r.farmArea} ហិចតា)</span>
+                        <span>
+                          {r.numTrees} ដើម ({r.farmArea} ហិចតា
+                          {r.perimeterMeters ? ` • ព្រំដី ${r.perimeterMeters.toLocaleString()}m` : ''})
+                        </span>
                       </div>
                       <div>
                         <span className="text-slate-400 block text-[10px]">ទិន្នផលរំពឹងទុក:</span>
@@ -2440,7 +2481,10 @@ export default function FarmerPortal() {
                 </p>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold mt-1">
                   <ShieldCheck size={12} />
-                  <span>EUDR Verified • Geolocation Recorded ({qrRecordModal.gpsLatitude}, {qrRecordModal.gpsLongitude})</span>
+                  <span>
+                    EUDR Verified • GPS ({qrRecordModal.gpsLatitude}, {qrRecordModal.gpsLongitude})
+                    {qrRecordModal.perimeterMeters ? ` • Polygon ${qrRecordModal.perimeterMeters.toLocaleString()}m` : ''}
+                  </span>
                 </div>
               </div>
             </div>
