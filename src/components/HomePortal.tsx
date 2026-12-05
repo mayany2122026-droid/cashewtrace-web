@@ -15,7 +15,7 @@ import { useLanguage } from '../lib/LanguageContext';
 
 interface HomePortalProps {
   data: CleanSheetData;
-  onNavigate: (tab: 'passport' | 'map' | 'inventory' | 'mango' | 'admin' | 'mayany' | 'social' | 'farmer' | 'packaging' | 'dailypa' | 'store') => void;
+  onNavigate: (tab: 'passport' | 'map' | 'inventory' | 'mango' | 'admin' | 'mayany' | 'social' | 'farmer' | 'packaging' | 'dailypa' | 'store' | 'traceability') => void;
   onSelectBatch?: (batchId: string) => void;
   onOpenPitchDeck?: () => void;
   onOpenOnboarding?: (sector?: 'farmer' | 'mayany' | 'mango' | 'map' | 'packaging') => void;
@@ -320,6 +320,40 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
                 className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition-all shadow-lg hover:shadow-amber-400/30 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{t('🛒 ចូលទៅកាន់ហាងទំនិញ & កុម្ម៉ង់', '🛒 Open Store & Order Now')}</span>
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          </div>
+
+          {/* CASHEW FARM OWNER (CFO) APP CALLOUT — CASHEW GI & EUDR INPUT LOGGING */}
+          <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 border-2 border-emerald-400/70 p-5 sm:p-6 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-5 shadow-2xl text-left">
+            <div className="space-y-2 max-w-xl">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="px-3 py-1 bg-emerald-400 text-slate-950 text-[11px] font-black uppercase tracking-wider rounded-full shadow-xs">
+                  🌾 CashewTrace CFO Field App
+                </span>
+                <span className="px-2.5 py-0.5 bg-amber-400/20 text-amber-300 text-[11px] font-bold rounded-full border border-amber-400/40">
+                  {t('Cashew GI & ស្តង់ដារ EUDR', 'Cashew GI & EUDR Ready')}
+                </span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-white font-sans">
+                {t('កម្មវិធីម្ចាស់ចម្ការស្វាយចន្ទី (CFO) • កត់ត្រាជី ថ្នាំ កាត់មែក & ប្រមូលផល', 'Cashew Farm Owner (CFO) App — Fertilizer, Pesticide, Pruning & Harvest Log')}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
+                {t(
+                  'សម្រាប់ម្ចាស់ចម្ការស្វាយចន្ទី និងសហគមន៍ Cashew GI៖ ចុះឈ្មោះចម្ការ ចាប់ទីតាំង GPS កត់ត្រាជី ថ្នាំកម្ចាត់សត្វល្អិត ការកាត់តម្រឹមមែក វគ្គបណ្តុះបណ្តាល ទិន្នផលប្រមូលផល និងទាញយក CSV / QR Passport។',
+                  'Dedicated field portal for Cashew Farm Owners & Cashew GI cooperatives: register farm plots, log fertilizer qty & cost, active ingredients & PHI days, pruning, trainings, harvest yields, and export CSV / QR Passports.'
+                )}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">
+              <button
+                type="button"
+                onClick={() => onNavigate('farmer')}
+                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-sm transition-all shadow-lg hover:shadow-emerald-400/30 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>{t('🌾 បើកកម្មវិធី CFO (ចុះកត់ត្រា)', '🌾 Open CFO Field App')}</span>
                 <ArrowRight size={16} />
               </button>
             </div>

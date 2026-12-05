@@ -207,6 +207,13 @@ export default function EcosystemHeader({
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const activeProjectMeta = ALL_PROJECTS.find(p => p.id === currentProject) || ALL_PROJECTS[0];
+  const isCashewHost =
+    typeof window !== 'undefined' &&
+    window.location.hostname.toLowerCase().includes('cashewtrace') &&
+    !window.location.hostname.toLowerCase().includes('mayanyenterprise');
+  const isCashewPlatformView =
+    isCashewHost ||
+    ['home', 'farmer', 'mango', 'map', 'traceability'].includes(currentProject);
 
   return (
     <header 
@@ -220,7 +227,7 @@ export default function EcosystemHeader({
           <button
             type="button"
             id="header-brand-home-btn"
-            onClick={() => onSelectProject('store')}
+            onClick={() => onSelectProject(isCashewHost ? 'home' : 'store')}
             className="flex items-center gap-2 sm:gap-3 text-left group transition-transform active:scale-98 cursor-pointer shrink-0"
             title="MAYANY Enterprise • Powered by CashewTrace"
           >
@@ -321,6 +328,28 @@ export default function EcosystemHeader({
               <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-100 shrink-0" />
               <span>{isFrench ? '🛍️ Boutique' : isJapanese ? '🛍️ ご注文' : isKorean ? '🛍️ 상품 주문' : isKhmer ? '🛍️ កុម្ម៉ង់ទិញ' : '🛍️ Shop'}</span>
             </button>
+
+            {/* 3b. CFO Field App Switcher (shown on cashewtrace.com or inside CashewTrace views only) */}
+            {isCashewPlatformView && (
+              <button
+                type="button"
+                id="header-cfo-portal-btn"
+                onClick={() => onSelectProject(currentProject === 'farmer' ? 'home' : 'farmer')}
+                className={`flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs font-bold shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0 border ${
+                  currentProject === 'farmer'
+                    ? 'bg-amber-400 text-slate-950 border-amber-500'
+                    : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-emerald-200'
+                }`}
+                title={isKhmer ? 'កម្មវិធីកសិករស្វាយចន្ទី (CFO App)' : 'Cashew Farm Owner (CFO) Field App'}
+              >
+                <span>🌾</span>
+                <span className="font-extrabold">
+                  {currentProject === 'farmer'
+                    ? (isKhmer ? 'ទំព័រដើម CashewTrace' : 'CashewTrace Home')
+                    : (isKhmer ? 'កម្មវិធីកសិករ (CFO)' : 'CFO App')}
+                </span>
+              </button>
+            )}
 
             {/* 4. Language Selector (Last one) */}
             <div className="shrink-0">

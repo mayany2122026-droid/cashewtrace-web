@@ -4,7 +4,8 @@ import QRCode from 'qrcode';
 import { 
   User, MapPin, Calendar, Leaf, Save, CheckCircle2, Phone, 
   Smartphone, Share2, Copy, RefreshCw, Layers, ShieldCheck, 
-  Sparkles, AlertCircle, ChevronDown, Trash2, ArrowRight, QrCode, Printer, Download, X, Lock, KeyRound
+  Sparkles, AlertCircle, ChevronDown, Trash2, ArrowRight, QrCode, Printer, Download, X, Lock, KeyRound,
+  Search, FileSpreadsheet
 } from 'lucide-react';
 import { MangoPilotRecord } from '../types';
 import { CAMBODIA_PROVINCES } from '../data/provinces';
@@ -142,7 +143,11 @@ export default function FarmerPortal() {
   const [farmerName, setFarmerName] = useState('');
   const [farmerRegId, setFarmerRegId] = useState('');
   const [phone, setPhone] = useState('');
+  const [gender, setGender] = useState<'Male' | 'Female' | 'Other'>('Male');
   const [province, setProvince] = useState('កំពង់ធំ (Kampong Thom)');
+  const [district, setDistrict] = useState('');
+  const [communeVillage, setCommuneVillage] = useState('');
+  const [cooperative, setCooperative] = useState('Cashew GI Association');
   const [numTrees, setNumTrees] = useState<number | ''>(6000);
   const [farmArea, setFarmArea] = useState<number | ''>(30.0);
   const [gpsCoords, setGpsCoords] = useState<{ lat: number; lng: number }>({ lat: 12.7112, lng: 104.8887 });
@@ -154,6 +159,13 @@ export default function FarmerPortal() {
   const [careActivity, setCareActivity] = useState<string>('កាត់តម្រឹមមែក និង សម្អាតចម្ការ ៣០ ហិកតា (30 Ha Pre-harvest Canopy Pruning & Orchard Cleaning)');
   const [inputName, setInputName] = useState<string>('ជីសរីរាង្គ មេលតេត (Meltert Organic 4-3-2.5) + ជីបំប៉ន NPK 20-20-15');
   const [dosage, setDosage] = useState<string>('៣ គីឡូក្រាម ក្នុង ១ ដើម (3kg per tree)');
+  const [inputQuantity, setInputQuantity] = useState<number | ''>(100);
+  const [inputCost, setInputCost] = useState<number | ''>(50);
+  const [activeIngredient, setActiveIngredient] = useState<string>('');
+  const [phiDays, setPhiDays] = useState<number | ''>(14);
+  const [prunedTrees, setPrunedTrees] = useState<number | ''>(6000);
+  const [harvestDate, setHarvestDate] = useState<string>('2026-11-20');
+  const [buyerName, setBuyerName] = useState<string>('Cashew GI Cooperative');
   const [expectedYield, setExpectedYield] = useState<number | ''>(45000);
   const [expectedPrice, setExpectedPrice] = useState<number | ''>(1.50);
   const [customNotes, setCustomNotes] = useState<string>('ចម្ការស្វាយចន្ទី ៣០ ហិកតា នៅកំពង់ធំ។ ការថែទាំដី និងការកាត់តម្រឹមមែកកំពុងដំណើរការជាធម្មតាក្នុងរដូវទំនេរ។ (30 Ha Cashew Orchard in Kampong Thom. Off-season soil care & canopy pruning underway).');
@@ -323,7 +335,12 @@ export default function FarmerPortal() {
           setFarmerRegId(parsed.farmerId || parsed.farmerRegId || '');
           setPhone(parsed.phone || '');
           setProvince(parsed.province || 'កំពង់ធំ (Kampong Thom)');
+          setDistrict(parsed.district || '');
+          setCommuneVillage(parsed.commune || '');
+          setCooperative(parsed.cooperative || 'Cashew GI Association');
+          setGender(parsed.gender || 'Male');
           setNumTrees(parsed.trees || 1000);
+          setPrunedTrees(parsed.trees || 1000);
           setFarmArea(parsed.area || 5.0);
           return;
         } catch (e) {
@@ -334,6 +351,7 @@ export default function FarmerPortal() {
               farmerId: 'CCA-PRESIDENT-30HA',
               phone: '012 888 999',
               province: 'កំពង់ធំ (Kampong Thom)',
+              cooperative: 'Cashew GI Association',
               trees: 6000,
               area: 30.0
             };
@@ -343,7 +361,9 @@ export default function FarmerPortal() {
             setFarmerRegId(silot.farmerId);
             setPhone(silot.phone);
             setProvince(silot.province);
+            setCooperative(silot.cooperative);
             setNumTrees(silot.trees);
+            setPrunedTrees(silot.trees);
             setFarmArea(silot.area);
             return;
           }
@@ -407,7 +427,9 @@ export default function FarmerPortal() {
     setFarmerRegId(newFarmer.farmerId);
     setPhone(newFarmer.phone);
     setProvince(newFarmer.province);
+    setCooperative('Cashew GI Association');
     setNumTrees(newFarmer.trees);
+    setPrunedTrees(newFarmer.trees);
     setFarmArea(newFarmer.area);
     setCareActivity(`ការងារថែទាំចម្ការស្វាយចន្ទី ${newFarmer.area} ហិកតា (Orchard Care ${newFarmer.area} Ha)`);
   };
@@ -424,6 +446,7 @@ export default function FarmerPortal() {
         farmerId: 'CCA-PRESIDENT-30HA',
         phone: '012 888 999',
         province: 'កំពង់ធំ (Kampong Thom)',
+        cooperative: 'Cashew GI Association',
         trees: 6000,
         area: 30.0
       };
@@ -440,7 +463,9 @@ export default function FarmerPortal() {
       setFarmerRegId(silotInfo.farmerId);
       setPhone(silotInfo.phone);
       setProvince(silotInfo.province);
+      setCooperative(silotInfo.cooperative);
       setNumTrees(silotInfo.trees);
+      setPrunedTrees(silotInfo.trees);
       setFarmArea(silotInfo.area);
       return;
     }
@@ -465,7 +490,9 @@ export default function FarmerPortal() {
       setFarmerRegId(matched.farmerId);
       setPhone(matched.phone);
       setProvince(matched.province);
+      setCooperative(matched.cooperative || 'Cashew GI Association');
       setNumTrees(matched.trees);
+      setPrunedTrees(matched.trees);
       setFarmArea(matched.area);
     } else {
       setLoginError('ឈ្មោះគណនី ឬ ពាក្យសម្ងាត់មិនត្រឹមត្រូវឡើយ (Incorrect Username or Password)');
@@ -478,6 +505,7 @@ export default function FarmerPortal() {
       farmerId: `DEMO-${preset.farmerName.slice(0, 4)}`,
       phone: preset.phone,
       province: preset.province,
+      cooperative: 'Cashew GI Association',
       trees: preset.trees,
       area: preset.area
     };
@@ -492,7 +520,9 @@ export default function FarmerPortal() {
     setFarmerRegId(demoInfo.farmerId);
     setPhone(preset.phone);
     setProvince(preset.province);
+    setCooperative('Cashew GI Association');
     setNumTrees(preset.trees);
+    setPrunedTrees(preset.trees);
     setFarmArea(preset.area);
     setGpsCoords({ lat: preset.gpsLat, lng: preset.gpsLng });
     setCareActivity(preset.activity);
@@ -520,16 +550,28 @@ export default function FarmerPortal() {
   const [savedRecords, setSavedRecords] = useState<MangoPilotRecord[]>([]);
   const [copiedLink, setCopiedLink] = useState(false);
   const [showVisualGuide, setShowVisualGuide] = useState(false);
+  const [recordSearch, setRecordSearch] = useState('');
+  const [coopFilter, setCoopFilter] = useState<string>('ALL');
+  const handledUrlRecordRef = useRef(false);
 
   // QR Modal states
   const [qrRecordModal, setQrRecordModal] = useState<MangoPilotRecord | null>(null);
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string>('');
 
+  // Build canonical farmer share URL (cashewtrace.com on live, publicOrigin in preview/local)
+  const getFarmerShareUrl = (recordId?: string) => {
+    const hostname = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+    const isLiveProductionHost = hostname.includes('cashewtrace') || hostname.includes('mayanyenterprise');
+    const baseUrl = isLiveProductionHost
+      ? 'https://cashewtrace.com/?project=farmer'
+      : `${window.location.origin.replace('ais-dev-', 'ais-pre-')}${window.location.pathname}?project=farmer`;
+    return recordId ? `${baseUrl}&recordId=${encodeURIComponent(recordId)}` : baseUrl;
+  };
+
   // Generate QR Code data URL when a record is selected
   useEffect(() => {
     if (qrRecordModal) {
-      const rawOrigin = window.location.origin.replace('ais-dev-', 'ais-pre-');
-      const targetUrl = `${rawOrigin}?mode=farmer&recordId=${qrRecordModal.id || 'cca-silot-30ha'}#farmer`;
+      const targetUrl = getFarmerShareUrl(qrRecordModal.id || 'cca-silot-30ha');
       QRCode.toDataURL(targetUrl, {
         width: 320,
         margin: 1,
@@ -640,6 +682,7 @@ export default function FarmerPortal() {
   // Subscribe to real-time records and merge offline queued records
   useEffect(() => {
     const unsubscribe = subscribeToMangoPilots((records) => {
+      let merged = records;
       try {
         const raw = localStorage.getItem('cashew_offline_queue');
         const queue: MangoPilotRecord[] = raw ? JSON.parse(raw) : [];
@@ -647,12 +690,23 @@ export default function FarmerPortal() {
           // Merge offline records at the top if not already present
           const recordIds = new Set(records.map(r => r.id));
           const unsynced = queue.filter(q => !recordIds.has(q.id));
-          setSavedRecords([...unsynced, ...records]);
-        } else {
-          setSavedRecords(records);
+          merged = [...unsynced, ...records];
         }
       } catch (e) {
-        setSavedRecords(records);
+        merged = records;
+      }
+      setSavedRecords(merged);
+
+      // Deep-link support for scanned farmer QR (?recordId=...)
+      if (!handledUrlRecordRef.current && typeof window !== 'undefined') {
+        const urlRecordId = new URLSearchParams(window.location.search).get('recordId');
+        if (urlRecordId) {
+          const matched = merged.find((rec) => rec.id === urlRecordId || rec.farmerId === urlRecordId);
+          if (matched) {
+            handledUrlRecordRef.current = true;
+            setQrRecordModal(matched);
+          }
+        }
       }
     });
     return () => unsubscribe();
@@ -716,17 +770,30 @@ export default function FarmerPortal() {
     setIsSaving(true);
     setSaveSuccess(null);
 
+    const clip = (val: string, max: number) => (val || '').trim().slice(0, max);
+    const cleanDistrict = clip(district || 'ស្រុក/ខណ្ឌ', 50);
+    const cleanCommuneVillage = clip(communeVillage || 'ឃុំ/ភូមិ', 50);
+    const cleanCoop = clip(cooperative || 'Independent Farmer (កសិករឯករាជ្យ)', 100);
+    const cleanBuyer = clip(buyerName || (cropType === 'Cashew Nut' ? 'Cashew GI Cooperative' : 'រោងចក្រគិរីរម្យ (Kirirum Factory)'), 100);
+    const parsedNumTrees = Number(numTrees) || 100;
+    const parsedPrunedTrees = prunedTrees === '' ? parsedNumTrees : Number(prunedTrees);
+    const parsedInputQty = inputQuantity === '' ? 100 : Number(inputQuantity);
+    const parsedInputCost = inputCost === '' ? 50 : Number(inputCost);
+    const parsedPhiDays = phiDays === '' ? 14 : Number(phiDays);
+    const cleanHarvestDate = clip(harvestDate || '2026-11-20', 20);
+    const cleanProvince = clip(province, 50);
+
     const newRecord: MangoPilotRecord = {
-      title: `កត់ត្រាចម្ការ: ${farmerName} (${cropType === 'Cashew Nut' ? 'ស្វាយចន្ទី' : 'ស្វាយកែវរមៀត'})`,
+      title: clip(`កត់ត្រាចម្ការ: ${farmerName} (${cropType === 'Cashew Nut' ? 'ស្វាយចន្ទី' : 'ស្វាយកែវរមៀត'})`, 200),
       timestamp: Date.now(),
-      farmerId: farmerRegId.trim() || `KM-FARMER-${Math.floor(1000 + Math.random() * 9000)}`,
-      fullName: farmerName,
-      gender: 'Male',
+      farmerId: clip(farmerRegId.trim() || `KM-FARMER-${Math.floor(1000 + Math.random() * 9000)}`, 20),
+      fullName: clip(farmerName, 100),
+      gender: gender || 'Male',
       dob: '1985-05-10',
-      phone: phone || '085-000-000',
-      address: `${province}, កម្ពុជា (Cambodia)`,
-      cooperative: 'កសិករឯករាជ្យ (Independent Farmer)',
-      trainingReceived: trainingReceived.trim() || 'ការថែទាំចម្ការ GAP & អនាម័យដំណាំ',
+      phone: clip(phone || '085-000-000', 30),
+      address: clip(`${cleanCommuneVillage}, ${cleanDistrict}, ${cleanProvince}, Cambodia`, 200),
+      cooperative: cleanCoop,
+      trainingReceived: clip(trainingReceived.trim() || 'ការថែទាំចម្ការ GAP & អនាម័យដំណាំ', 200),
       gapStatus: 'In Progress',
       organicStatus: 'Not Certified',
       familyMembers: 4,
@@ -736,10 +803,10 @@ export default function FarmerPortal() {
       farmId: `FARM-KM-${Math.floor(100 + Math.random() * 900)}`,
       gpsLatitude: gpsCoords.lat,
       gpsLongitude: gpsCoords.lng,
-      province: province,
-      district: 'ស្រុក/ខណ្ឌ',
-      commune: 'ឃុំ/សង្កាត់',
-      village: 'ភូមិ',
+      province: cleanProvince,
+      district: cleanDistrict,
+      commune: cleanCommuneVillage,
+      village: cleanCommuneVillage,
       farmArea: Number(farmArea) || 1.0,
 
       plotId: 'PLOT-01',
@@ -756,36 +823,36 @@ export default function FarmerPortal() {
       treeAge: 8,
       rootstock: 'ពូជស្រុក',
       spacing: '8m x 8m',
-      numTrees: Number(numTrees) || 100,
+      numTrees: parsedNumTrees,
       treeHealth: 'Good',
       previousYield: Number(expectedYield) ? Number(expectedYield) * 0.9 : 5000,
       currentYieldEstimate: Number(expectedYield) || 8000,
       yieldHistory: '២០២៥: ៨ តោន, ២០២៦: ១០ តោន',
 
-      landPrepDate: logDate,
-      landPrepActivity: careActivity,
+      landPrepDate: clip(logDate, 20),
+      landPrepActivity: clip(careActivity, 200),
       landPrepLabor: 2,
       plantingDateActual: '2018-05-15',
       seedlingSource: 'ចម្ការផ្ទាល់ខ្លួន',
-      plantingQty: Number(numTrees) || 100,
-      pruningDate: logDate,
-      pruningTrees: Number(numTrees) || 100,
-      pruningMethod: careActivity,
+      plantingQty: parsedNumTrees,
+      pruningDate: clip(logDate, 20),
+      pruningTrees: parsedPrunedTrees,
+      pruningMethod: clip(careActivity, 200),
       flowerInductionDate: '',
       flowerInductionMethod: '',
       flowerInductionMaterials: '',
       flowerInductionDosage: '',
-      irrigationDate: logDate,
+      irrigationDate: clip(logDate, 20),
       irrigationSourceLog: 'ប្រព័ន្ធស្រោចស្រព',
       irrigationVolume: 50,
-      fertilizerDate: logDate,
-      fertilizerName: inputName,
+      fertilizerDate: clip(logDate, 20),
+      fertilizerName: clip(inputName, 100),
       fertilizerNpk: 'ជីជាតិធម្មជាតិ',
       fertilizerBatch: 'F-LOCAL-01',
-      fertilizerQty: 100,
-      fertilizerCost: 50,
-      organicInputsType: inputName,
-      organicInputsQty: 100,
+      fertilizerQty: parsedInputQty,
+      fertilizerCost: parsedInputCost,
+      organicInputsType: clip(inputName, 100),
+      organicInputsQty: parsedInputQty,
 
       pestObserveDate: '',
       pestIdentified: 'None',
@@ -793,16 +860,16 @@ export default function FarmerPortal() {
       pestAffectedArea: 0,
       diseaseObserveDate: '',
       diseaseIdentified: 'None',
-      pesticideName: inputName.includes('ថ្នាំ') ? inputName : 'គ្មាន',
-      pesticideActiveIngredient: '',
+      pesticideName: clip((inputName.includes('ថ្នាំ') || activeIngredient.trim()) ? inputName : 'គ្មាន', 100),
+      pesticideActiveIngredient: clip(activeIngredient, 100),
       pesticideRegNumber: '',
       pesticideSupplier: '',
       pesticideBatch: '',
-      pesticideDate: logDate,
-      pesticideDosage: dosage,
-      pesticideApplicator: farmerName,
+      pesticideDate: clip(logDate, 20),
+      pesticideDosage: clip(dosage, 100),
+      pesticideApplicator: clip(farmerName, 100),
       pesticidePpeUsed: 'ស្រោមដៃ និង ម៉ាស',
-      pesticidePhiDays: 14,
+      pesticidePhiDays: parsedPhiDays,
 
       weatherRainfall: 120,
       weatherTemp: 32,
@@ -814,12 +881,12 @@ export default function FarmerPortal() {
       sustainabilityTreesPlanted: 5,
 
       harvestBatchId: `H-KM-${Math.floor(100 + Math.random() * 900)}`,
-      harvestDate: '2026-11-20',
+      harvestDate: cleanHarvestDate,
       harvestPlotId: 'PLOT-01',
       harvestVariety: cropType === 'Cashew Nut' ? 'ស្វាយចន្ទី M23' : 'ស្វាយកែវរមៀត',
       harvestQty: Number(expectedYield) || 8000,
       harvestCrates: Math.ceil((Number(expectedYield) || 8000) / 25),
-      harvestCrew: farmerName,
+      harvestCrew: clip(farmerName, 100),
       gradeA: Math.floor((Number(expectedYield) || 8000) * 0.7),
       gradeB: Math.floor((Number(expectedYield) || 8000) * 0.2),
       gradeC: Math.floor((Number(expectedYield) || 8000) * 0.1),
@@ -831,19 +898,19 @@ export default function FarmerPortal() {
       postStorageHumidity: 80,
       postStorageDuration: 3,
 
-      buyerId: cropType === 'Cashew Nut' ? 'BYR-CHEY-SAMBO' : 'BYR-KIRIROM',
-      buyerName: cropType === 'Cashew Nut' ? 'រោងចក្រកែច្នៃ ជ័យ សំបូរ (ខេត្តកំពង់ស្ពឺ)' : 'រោងចក្រគិរីរម្យ (Kirirum Factory) / ក្រុមហ៊ុននាំចេញ',
+      buyerId: cropType === 'Cashew Nut' ? 'BYR-CASHEW-GI' : 'BYR-KIRIROM',
+      buyerName: cleanBuyer,
       buyerType: 'Processor',
-      salesDate: '2026-11-25',
+      salesDate: cleanHarvestDate,
       salesBatchId: 'H-KM-01',
       salesQty: Number(expectedYield) || 8000,
       salesPricePerKg: Number(expectedPrice) || 1.20,
       transportVehicle: 'រថយន្តដឹកជញ្ជូន',
       transportDriver: 'អ្នកដឹកជញ្ជូន',
-      transportDestination: cropType === 'Cashew Nut' ? 'រោងចក្រកែច្នៃ ជ័យ សំបូរ (កំពង់ស្ពឺ)' : 'រោងចក្រកែច្នៃ',
-      transportDeliveryDate: '2026-11-25',
+      transportDestination: cleanBuyer,
+      transportDeliveryDate: cleanHarvestDate,
 
-      econInputCost: 150,
+      econInputCost: parsedInputCost,
       econLaborCost: 100,
       econTransportCost: 50,
       econPackagingCost: 50,
@@ -896,13 +963,99 @@ export default function FarmerPortal() {
   };
 
   const copyFarmerLink = () => {
-    const rawOrigin = window.location.origin;
-    // Automatically convert dev preview URL to public shared URL if copying from AI Studio dev environment
-    const publicOrigin = rawOrigin.replace('ais-dev-', 'ais-pre-');
-    const url = `${publicOrigin}${window.location.pathname}?mode=farmer#farmer`;
+    const url = getFarmerShareUrl();
     navigator.clipboard.writeText(url);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 3000);
+  };
+
+  const exportCashewGiCsv = (recordsToExport: MangoPilotRecord[]) => {
+    if (!recordsToExport.length) return;
+    const headers = [
+      'Record ID',
+      'Farmer ID',
+      'Farmer Name',
+      'Gender',
+      'Phone',
+      'Cooperative',
+      'Province',
+      'District',
+      'Commune / Village',
+      'GPS Latitude',
+      'GPS Longitude',
+      'Farm Area (Ha)',
+      'Total Trees',
+      'Pruned Trees',
+      'Log Date',
+      'Care Activity',
+      'Fertilizer / Agrochemical Name',
+      'Dosage',
+      'Input Qty (Kg/L)',
+      'Input Cost (USD)',
+      'Active Ingredient',
+      'PHI Days',
+      'Training Attended',
+      'Harvest Date',
+      'Expected Yield (Kg)',
+      'Expected Price ($/Kg)',
+      'Buyer / Processor',
+      'Notes'
+    ];
+
+    const escapeCsvCell = (value: unknown): string => {
+      const str = String(value ?? '');
+      if (/[",\n\r]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    };
+
+    const rows = recordsToExport.map((r) => [
+      r.id || '',
+      r.farmerId || '',
+      r.fullName || '',
+      r.gender || '',
+      r.phone || '',
+      r.cooperative || '',
+      r.province || '',
+      r.district || '',
+      r.commune || r.village || '',
+      r.gpsLatitude ?? '',
+      r.gpsLongitude ?? '',
+      r.farmArea ?? '',
+      r.numTrees ?? '',
+      r.pruningTrees ?? r.numTrees ?? '',
+      r.fertilizerDate || r.landPrepDate || '',
+      r.landPrepActivity || r.pruningMethod || '',
+      r.fertilizerName || r.pesticideName || '',
+      r.pesticideDosage || '',
+      r.fertilizerQty ?? '',
+      r.fertilizerCost ?? '',
+      r.pesticideActiveIngredient || '',
+      r.pesticidePhiDays ?? '',
+      r.trainingReceived || '',
+      r.harvestDate || '',
+      r.harvestQty ?? '',
+      r.salesPricePerKg ?? '',
+      r.buyerName || '',
+      r.customNotes || ''
+    ]);
+
+    const csvString = [
+      headers.map(escapeCsvCell).join(','),
+      ...rows.map((row) => row.map(escapeCsvCell).join(','))
+    ].join('\r\n');
+
+    const blob = new Blob(['\uFEFF' + csvString], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const dateStamp = new Date().toISOString().split('T')[0];
+    link.href = url;
+    link.setAttribute('download', `cashewtrace-cfo-records-${dateStamp}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const triggerMobileInstall = () => {
@@ -1603,6 +1756,78 @@ export default function FarmerPortal() {
               </select>
             </div>
 
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">
+                ភេទ (Gender)
+              </label>
+              <select
+                value={gender}
+                onChange={(e) => setGender(e.target.value as 'Male' | 'Female' | 'Other')}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-sans"
+              >
+                <option value="Male">ប្រុស (Male)</option>
+                <option value="Female">ស្រី (Female)</option>
+                <option value="Other">ផ្សេងៗ (Other)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">
+                សហគមន៍ / អង្គភាព (Cooperative / GI Group)
+              </label>
+              <select
+                onChange={(e) => {
+                  if (e.target.value) setCooperative(e.target.value);
+                }}
+                value={
+                  cooperative === 'Cashew GI Association' ||
+                  cooperative === 'Kampong Thom Cashew Agri-Cooperative' ||
+                  cooperative === 'Independent Farmer (កសិករឯករាជ្យ)'
+                    ? cooperative
+                    : ''
+                }
+                className="w-full bg-emerald-50/70 border border-emerald-300 text-emerald-950 rounded-xl px-3 py-2 text-xs focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-sans mb-1.5"
+              >
+                <option value="">-- ជ្រើសរើសសហគមន៍ / វាយបញ្ចូលខាងក្រោម --</option>
+                <option value="Cashew GI Association">🏅 Cashew GI Association</option>
+                <option value="Kampong Thom Cashew Agri-Cooperative">🌾 Kampong Thom Cashew Agri-Cooperative</option>
+                <option value="Independent Farmer (កសិករឯករាជ្យ)">👤 Independent Farmer (កសិករឯករាជ្យ)</option>
+              </select>
+              <input
+                type="text"
+                placeholder="ឈ្មោះសហគមន៍ ឬ កសិករឯករាជ្យ..."
+                value={cooperative}
+                onChange={(e) => setCooperative(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-sans"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">
+                ស្រុក/ខណ្ឌ (District)
+              </label>
+              <input
+                type="text"
+                placeholder="ឧ. ស្រុកប្រាសាទសំបូរ (Prasat Sambour)"
+                value={district}
+                onChange={(e) => setDistrict(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-sans"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">
+                ឃុំ / ភូមិ (Commune / Village)
+              </label>
+              <input
+                type="text"
+                placeholder="ឧ. ឃុំតាំងក្រសៅ / ភូមិ..."
+                value={communeVillage}
+                onChange={(e) => setCommuneVillage(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-sans"
+              />
+            </div>
+
             <div className="sm:col-span-2 space-y-1.5">
               <label className="block font-medium text-slate-700">
                 វគ្គបណ្តុះបណ្តាលដែលបានចូលរួម (Training Workshops Attended)
@@ -1635,7 +1860,7 @@ export default function FarmerPortal() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:col-span-2">
               <div>
                 <label className="block font-medium text-slate-700 mb-1">
                   ផ្ទៃដី (ហិចតា)
@@ -1656,7 +1881,13 @@ export default function FarmerPortal() {
                 <input
                   type="number"
                   value={numTrees}
-                  onChange={(e) => setNumTrees(e.target.value === '' ? '' : Number(e.target.value))}
+                  onChange={(e) => {
+                    const nextVal = e.target.value === '' ? '' : Number(e.target.value);
+                    setNumTrees(nextVal);
+                    if (prunedTrees === '' || prunedTrees === numTrees) {
+                      setPrunedTrees(nextVal);
+                    }
+                  }}
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
@@ -1770,7 +2001,7 @@ export default function FarmerPortal() {
 
             <div>
               <label className="block font-medium text-slate-700 mb-1">
-                បរិមាណប្រើប្រាស់ (Dosage / Quantity)
+                បរិមាណប្រើប្រាស់ (Dosage Rate / Text)
               </label>
               <input
                 type="text"
@@ -1779,6 +2010,79 @@ export default function FarmerPortal() {
                 onChange={(e) => setDosage(e.target.value)}
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">
+                បរិមាណជី/ថ្នាំសរុប (Total Input Qty - Kg / L)
+              </label>
+              <input
+                type="number"
+                step="0.5"
+                min="0"
+                placeholder="100"
+                value={inputQuantity}
+                onChange={(e) => setInputQuantity(e.target.value === '' ? '' : Number(e.target.value))}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">
+                តម្លៃចំណាយជី/ថ្នាំ (Input Cost - USD $)
+              </label>
+              <input
+                type="number"
+                step="1"
+                min="0"
+                placeholder="50"
+                value={inputCost}
+                onChange={(e) => setInputCost(e.target.value === '' ? '' : Number(e.target.value))}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">
+                សារធាតុសកម្មថ្នាំ (Active Ingredient - Optional)
+              </label>
+              <input
+                type="text"
+                placeholder="ឧ. Emamectin Benzoate / Abamectin / គ្មាន"
+                value={activeIngredient}
+                onChange={(e) => setActiveIngredient(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-sans"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="block font-medium text-slate-700 mb-1">
+                  ថ្ងៃរង់ចាំមុនប្រមូលផល (PHI Days)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  placeholder="14"
+                  value={phiDays}
+                  onChange={(e) => setPhiDays(e.target.value === '' ? '' : Number(e.target.value))}
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono"
+                />
+              </div>
+
+              <div>
+                <label className="block font-medium text-slate-700 mb-1">
+                  ចំនួនដើមកាត់មែក (Pruned Trees)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  placeholder={String(numTrees || 100)}
+                  value={prunedTrees}
+                  onChange={(e) => setPrunedTrees(e.target.value === '' ? '' : Number(e.target.value))}
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -1792,7 +2096,7 @@ export default function FarmerPortal() {
                 ការប៉ាន់ប្រមាណផល និង តម្លៃលក់ (Harvest Forecast & Yield Projections)
               </h2>
               <p className="text-[11px] text-slate-500 font-sans">
-                ទិន្នន័យនេះជួយរោងចក្រកែច្នៃ ជ័យ សំបូរ (ខេត្តកំពង់ស្ពឺ) ទទួលទិញ និងរៀបចំផែនការកែច្នៃគ្រាប់ស្វាយចន្ទីជាមុន
+                ទិន្នន័យនេះជួយសហគមន៍ Cashew GI និងរោងចក្រដៃគូ ទទួលទិញ និងរៀបចំផែនការកែច្នៃគ្រាប់ស្វាយចន្ទីជាមុន
               </p>
             </div>
           </div>
@@ -1829,17 +2133,49 @@ export default function FarmerPortal() {
               </div>
             </div>
 
-            <div className="sm:col-span-2 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-amber-950 font-bold">
-                <span className="text-base">🏭</span>
-                <span>រោងចក្រដៃគូទទួលទិញ (Target Processor):</span>
-                <span className="bg-amber-500 text-slate-950 px-2 py-0.5 rounded font-black text-[11px]">
-                  រោងចក្រកែច្នៃ ជ័យ សំបូរ (ខេត្តកំពង់ស្ពឺ)
-                </span>
-              </div>
-              <span className="text-[10px] text-amber-800 font-medium">
-                ភ្ជាប់ដោយស្វ័យប្រវត្តិតាមរយៈលេខឡូតិ៍ & QR Digital Passport
-              </span>
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">
+                កាលបរិច្ឆេទប្រមូលផលរំពឹងទុក (Harvest Date)
+              </label>
+              <input
+                type="date"
+                value={harvestDate}
+                onChange={(e) => setHarvestDate(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">
+                អ្នកទទួលទិញ / រោងចក្រកែច្នៃ (Buyer / Processor)
+              </label>
+              <select
+                onChange={(e) => {
+                  if (e.target.value) setBuyerName(e.target.value);
+                }}
+                value={
+                  buyerName === 'Cashew GI Cooperative' ||
+                  buyerName === 'Chey Sambo Processing (Kampong Speu)' ||
+                  buyerName === 'Handicraft / Local Collector' ||
+                  buyerName === 'MAYANY Enterprise'
+                    ? buyerName
+                    : ''
+                }
+                className="w-full bg-amber-50/80 border border-amber-300 text-amber-950 rounded-xl px-3 py-2 text-xs focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-sans mb-1.5"
+              >
+                <option value="">-- ជ្រើសរើសអ្នកទទួលទិញ ឬ បញ្ចូលខាងក្រោម --</option>
+                <option value="Cashew GI Cooperative">🏅 Cashew GI Cooperative</option>
+                <option value="Chey Sambo Processing (Kampong Speu)">🏭 Chey Sambo Processing (Kampong Speu)</option>
+                <option value="Handicraft / Local Collector">🧺 Handicraft / Local Collector</option>
+                <option value="MAYANY Enterprise">🌿 MAYANY Enterprise</option>
+              </select>
+              <input
+                type="text"
+                placeholder="ឈ្មោះអ្នកទិញ ឬ រោងចក្រ..."
+                value={buyerName}
+                onChange={(e) => setBuyerName(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-sans"
+              />
             </div>
           </div>
         </div>
@@ -1890,7 +2226,7 @@ export default function FarmerPortal() {
 
       {/* Saved Records List */}
       {(() => {
-        const farmerFilteredRecords = isFarmerLoggedIn && loggedInFarmerInfo
+        const baseRecords = isFarmerLoggedIn && loggedInFarmerInfo
           ? savedRecords.filter(r => 
               r.fullName.toLowerCase().includes(loggedInFarmerInfo.fullName?.toLowerCase() || '') || 
               (loggedInFarmerInfo.farmerId && r.farmerId?.includes(loggedInFarmerInfo.farmerId)) ||
@@ -1898,38 +2234,100 @@ export default function FarmerPortal() {
             )
           : savedRecords;
 
+        const cooperativesList = Array.from(
+          new Set(baseRecords.map((r) => (r.cooperative || '').trim()).filter(Boolean))
+        );
+
+        const q = recordSearch.trim().toLowerCase();
+        const farmerFilteredRecords = baseRecords.filter((r) => {
+          const matchesCoop = coopFilter === 'ALL' || (r.cooperative || '').trim() === coopFilter;
+          if (!matchesCoop) return false;
+          if (!q) return true;
+          return (
+            (r.fullName || '').toLowerCase().includes(q) ||
+            (r.phone || '').toLowerCase().includes(q) ||
+            (r.cooperative || '').toLowerCase().includes(q) ||
+            (r.province || '').toLowerCase().includes(q) ||
+            (r.district || '').toLowerCase().includes(q) ||
+            (r.farmerId || '').toLowerCase().includes(q)
+          );
+        });
+
         return (
           <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={18} className="text-emerald-600" />
                 <h2 className="text-sm font-bold text-slate-900">
                   {isFarmerLoggedIn && loggedInFarmerInfo
                     ? `ប្រវត្តិកត់ត្រាចម្ការរបស់ ${loggedInFarmerInfo.fullName} (${farmerFilteredRecords.length})`
-                    : `បញ្ជីកសិករដែលបានចុះកត់ត្រាក្នុងប្រព័ន្ធ (${savedRecords.length})`
+                    : `បញ្ជីកសិករដែលបានចុះកត់ត្រាក្នុងប្រព័ន្ធ (${farmerFilteredRecords.length})`
                   }
                 </h2>
               </div>
-              <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-bold">
-                REALTIME FIRESTORE CLOUD
-              </span>
+
+              <div className="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => exportCashewGiCsv(farmerFilteredRecords)}
+                  disabled={farmerFilteredRecords.length === 0}
+                  className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold px-3 py-1.5 rounded-xl text-[11px] transition cursor-pointer shadow-xs"
+                >
+                  <FileSpreadsheet size={14} />
+                  <span>Export Cashew GI / CFO CSV</span>
+                </button>
+                <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full font-bold">
+                  REALTIME FIRESTORE CLOUD
+                </span>
+              </div>
+            </div>
+
+            {/* Search & Cooperative Filter */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div className="sm:col-span-2 relative">
+                <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
+                <input
+                  type="text"
+                  value={recordSearch}
+                  onChange={(e) => setRecordSearch(e.target.value)}
+                  placeholder="ស្វែងរកតាមឈ្មោះកសិករ, លេខទូរស័ព្ទ, ឬសហគមន៍ (Search farmer, phone, cooperative...)"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                />
+              </div>
+              <select
+                value={coopFilter}
+                onChange={(e) => setCoopFilter(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none font-sans"
+              >
+                <option value="ALL">សហគមន៍ទាំងអស់ (All Cooperatives)</option>
+                {cooperativesList.map((coop) => (
+                  <option key={coop} value={coop}>
+                    {coop}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {farmerFilteredRecords.length === 0 ? (
-              <p className="text-xs text-slate-400 py-4 text-center">មិនទាន់មានទិន្នន័យកត់ត្រាឡើយ។ សូមចុច "រក្សាទុកទិន្នន័យចម្ការ" ខាងលើដើម្បីបង្កើតកំណត់ត្រាដំបូង។</p>
+              <p className="text-xs text-slate-400 py-4 text-center">មិនទាន់មានទិន្នន័យកត់ត្រាត្រូវនឹងការស្វែងរកឡើយ។ សូមចុច "រក្សាទុកទិន្នន័យចម្ការ" ខាងលើដើម្បីបង្កើតកំណត់ត្រាដំបូង។</p>
             ) : (
               <div className="space-y-3 text-xs">
-                {farmerFilteredRecords.slice(0, 15).map((r) => (
+                {farmerFilteredRecords.slice(0, 20).map((r) => (
                   <div
-                    key={r.id}
+                    key={r.id || `${r.farmerId}-${r.timestamp}`}
                     className="bg-slate-50 p-4 rounded-xl border border-slate-200 hover:border-emerald-500/40 transition space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-bold text-slate-900">{r.fullName}</span>
                         <span className="bg-emerald-100 text-emerald-800 font-bold text-[10px] px-2 py-0.5 rounded-full">
                           {r.variety === 'Keo Romeat' ? 'ស្វាយកែវរមៀត' : 'ស្វាយចន្ទី (Cashew Nut)'}
                         </span>
+                        {r.cooperative && (
+                          <span className="bg-amber-100 text-amber-900 font-semibold text-[10px] px-2 py-0.5 rounded-full">
+                            {r.cooperative}
+                          </span>
+                        )}
                       </div>
                       <button
                         onClick={() => r.id && handleDelete(r.id)}
@@ -1943,7 +2341,7 @@ export default function FarmerPortal() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-600 font-sans">
                       <div>
                         <span className="text-slate-400 block text-[10px]">ទីតាំង:</span>
-                        <span>{r.province.split(' ')[0]}</span>
+                        <span>{r.province.split(' ')[0]}{r.district && r.district !== 'ស្រុក/ខណ្ឌ' ? ` • ${r.district}` : ''}</span>
                       </div>
                       <div>
                         <span className="text-slate-400 block text-[10px]">ដើម/ផ្ទៃដី:</span>
@@ -1954,18 +2352,21 @@ export default function FarmerPortal() {
                         <span className="font-mono font-bold text-emerald-700">{r.harvestQty.toLocaleString()} Kg</span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px]">ការថែទាំ:</span>
-                        <span className="truncate block">{r.fertilizerName || 'កាត់តម្រឹមមែក'}</span>
+                        <span className="text-slate-400 block text-[10px]">ជី/ថ្នាំ & បរិមាណ:</span>
+                        <span className="truncate block">
+                          {r.fertilizerName || 'កាត់តម្រឹមមែក'}{r.fertilizerQty ? ` (${r.fertilizerQty})` : ''}
+                        </span>
                       </div>
                     </div>
 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] bg-slate-100/90 px-3 py-1.5 rounded-lg border border-slate-200/70">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-slate-700">🏭 រោងចក្រទទួលទិញ:</span>
-                        <span className="text-amber-900 font-semibold">{r.buyerName || 'រោងចក្រកែច្នៃ ជ័យ សំបូរ (ខេត្តកំពង់ស្ពឺ)'}</span>
+                        <span className="font-bold text-slate-700">🏭 អ្នកទទួលទិញ:</span>
+                        <span className="text-amber-900 font-semibold">{r.buyerName || 'Cashew GI Cooperative'}</span>
                       </div>
                       <span className="text-[10px] text-emerald-700 font-mono font-bold">
                         {r.salesQty ? `${r.salesQty.toLocaleString()} Kg @ $${r.salesPricePerKg || 1.2}/Kg` : ''}
+                        {r.harvestDate ? ` • ${r.harvestDate}` : ''}
                       </span>
                     </div>
 
