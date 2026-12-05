@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { 
-  ShieldCheck, ArrowRight, ChevronDown, 
+  ArrowRight, ChevronDown, 
   Building, Leaf, Navigation2, Tag, 
   Phone, Mail, MapPin, User, Send, CheckCircle2,
   Lock, Globe, HelpCircle, Facebook, MessageCircle,
@@ -230,33 +230,6 @@ export default function HomePortal({ onNavigate, onOpenPitchDeck, onOpenOnboardi
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(245,158,11,0.08),transparent_40%)] pointer-events-none" />
         
         <div className="relative z-10 max-w-4xl space-y-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-500/15 border border-emerald-400/30 rounded-full text-xs sm:text-sm font-mono font-bold tracking-wider text-emerald-300">
-              <ShieldCheck size={18} className="text-emerald-400" />
-              <span>{t('ថ្នាលតម្លាភាព និងខ្សែច្រវាក់កសិកម្មកម្ពុជា', 'CAMBODIAN AGRICULTURAL TRACEABILITY PLATFORM', 'KAMBODSCHANISCHE AGRAR-RÜCKVERFOLGBARKEIT')}</span>
-            </div>
-            {/* AsiaBerlin Delegation Tag */}
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-500/20 border border-amber-400/30 rounded-full text-xs font-bold text-amber-300 shadow-xs">
-              <span>🇰🇭🇩🇪</span>
-              <span>{t('ត្រៀម AsiaBerlin Summit 2026', 'AsiaBerlin Summit 2026 Delegation Candidate', 'Kandidat AsiaBerlin Summit 2026')}</span>
-            </div>
-
-            {/* ASEAN & European Multilingual Export Ready Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-500/20 border border-blue-400/40 rounded-full text-xs font-semibold text-blue-200">
-              <Globe size={13} className="text-blue-400 shrink-0" />
-              <span>
-                {t(
-                  'ត្រៀមទីផ្សារអាស៊ាន & អឺរ៉ុប (ASEAN & European Multilingual)',
-                  'ASEAN & European Multilingual Ready',
-                  'Bereit für ASEAN & EU-Märkte'
-                )}
-              </span>
-              <span className="text-[11px] font-mono opacity-90 hidden sm:inline">
-                🇰🇭 🌐 🇻🇳 🇹🇭 🇮🇩 🇲🇾 🇵🇭 🇱🇦 🇲🇲 🇨🇳 • 🇩🇪 🇫🇷 🇳🇱 🇮🇹 🇪🇸 🇰🇷
-              </span>
-            </div>
-          </div>
-
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-white leading-tight">
             {t('បណ្ដាញតម្លាភាព និងខ្សែច្រវាក់កសិផលកម្ពុជា', 'Cambodian Agricultural Value Chain', 'Kambodschanische Agrar-Wertschöpfungskette')}
             <span className="block text-emerald-400 text-2xl sm:text-3xl md:text-4xl font-semibold mt-2">

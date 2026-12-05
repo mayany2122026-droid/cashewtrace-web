@@ -297,7 +297,15 @@ export default function EcosystemHeader({
               className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-950 text-xs sm:text-sm font-bold shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer font-mono whitespace-nowrap"
               title={isCashewHost ? 'mayanyenterprise.com • Mayany Enterprise Store' : 'cashewtrace.com • CashewTrace Official Platform'}
             >
-              <CashewTraceIcon className="w-4.5 h-4.5 sm:w-5.5 sm:h-5.5 shrink-0" />
+              {isCashewHost ? (
+                <img
+                  src="/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg"
+                  alt="MAYANY Enterprise"
+                  className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover ring-1 ring-amber-400 shrink-0"
+                />
+              ) : (
+                <CashewTraceIcon className="w-4.5 h-4.5 sm:w-5.5 sm:h-5.5 shrink-0" />
+              )}
               <span className="font-extrabold tracking-tight text-emerald-950 text-xs sm:text-sm">
                 {isCashewHost ? 'mayanyenterprise.com' : 'cashewtrace.com'}
               </span>
