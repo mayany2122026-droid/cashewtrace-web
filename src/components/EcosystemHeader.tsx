@@ -232,16 +232,9 @@ export default function EcosystemHeader({
             title={isCashewHost ? 'CashewTrace • Cambodia Agro-Traceability' : 'MAYANY Enterprise • Powered by CashewTrace'}
           >
             {isCashewHost ? (
-              <>
-                <div className="relative shrink-0 transition-transform group-hover:scale-105">
-                  <CashewTraceLogo className="h-8 sm:h-10 w-auto" />
-                </div>
-                <div className="hidden sm:block shrink-0">
-                  <span className="inline-block px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-2xs whitespace-nowrap">
-                    EUDR & Cashew GI
-                  </span>
-                </div>
-              </>
+              <div className="relative shrink-0 transition-transform group-hover:scale-105">
+                <CashewTraceLogo className="h-8 sm:h-10 w-auto" />
+              </div>
             ) : (
               <>
                 {/* 1. MAYANY Enterprise Logo FIRST */}
