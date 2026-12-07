@@ -5,7 +5,8 @@ import {
   MapPin, Phone, Mail, Award, Globe, Heart, Coffee, Truck, Clock, 
   FileText, Download, Printer, Share2, CheckCircle2, ChevronRight, 
   Package, DollarSign, X, HelpCircle, ExternalLink, Flame, MessageCircle,
-  ZoomIn, Facebook, Building, Users, Quote, QrCode
+  ZoomIn, Facebook, Building, Users, Quote, QrCode,
+  Backpack, Zap, Tag, Store
 } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext';
 import { db } from '../lib/firebase';
@@ -115,71 +116,71 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     ]
   },
 
-  // 3. 50g = $1.25 GI Kampot Black Pepper Coated Cashew Kernels (Black Pouch)
+  // 3. 50g = $1.25 GI Kampot Black Pepper Coated Cashew Kernels (Standing Zipper Pouch)
   {
     id: 'pepper-pouch-50g',
-    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI (កញ្ចប់ ៥០g)',
+    nameKh: 'ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI ថង់ឈរ ៥០ ក្រាម',
     nameEn: 'GI Kampot Black Pepper Coated Cashew Kernels (50g Pouch)',
-    nameKo: '캄폿 GI 유기농 흑후추 코팅 캐슈넛 (50g 파우치)',
+    nameKo: 'GI 캄폿 흑후추 코팅 통 캐슈넛 (WW180 • 50g 지퍼 파우치)',
     category: 'pouches',
     priceUsd: 1.25,
     weight: '50g',
-    packageType: '50g Matte Black Pouch with Window',
+    packageType: '50g Sealed Standing Zipper Pouch',
     badgeKh: '៥០g = $1.25 (៥,១០០ ៛)',
     badgeEn: '50g = $1.25',
     badgeKo: '50g = $1.25',
     imageSrc: '/images/mayany_pepper_pouch_50g.jpg',
-    descriptionKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI កញ្ចប់ខ្មៅប្រណិត ៥០ ក្រាម គ្រាប់ពេញលេញ ឈ្ងុយហឹរស្រទន់តាមស្តង់ដារ GI កំពត។',
-    descriptionEn: 'Whole cashew kernels coated with authentic GI Kampot black pepper in 50g matte black pouch.',
-    descriptionKo: '세계 최고급 캄폿 지리적표시(GI) 흑후추를 입힌 프리미엄 통 캐슈넛. 매트 블랙 지퍼 파우치로 신선함과 품격을 더했습니다.',
+    descriptionKh: 'ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI ធ្វើពីគ្រាប់ស្វាយចន្ទីទាំងមូលថ្នាក់ WW180 អាំងស្រួយ និងស្រោបដោយម្រេចខ្មៅកំពត GI ពិតប្រាកដ ក្នុងថង់ឈរមានរ៉ូត ៥០ ក្រាម ងាយស្រួលយកតាមខ្លួន។',
+    descriptionEn: 'Whole WW180 roasted cashew kernels coated with authentic GI Kampot black pepper (dairy-free cashew milk glaze) in a convenient 50g sealed standing zipper pouch.',
+    descriptionKo: '바삭하게 구운 최상급 통캐슈넛(WW180)에 GI 캄폿 흑후추와 천연 캐슈 밀크 코팅을 입힌 휴대용 50g 밀폐 스탠드형 지퍼 파우치 제품.',
     highlightsKh: [
-      'ម្រេចខ្មៅកំពត GI សុទ្ធ ១០០%',
-      'កញ្ចប់ខ្មៅប្រណិត ៥០ ក្រាម មានខ្សែរូត',
+      'គ្រាប់ស្វាយចន្ទី WW180 ៩១.០% • ម្រេចខ្មៅកំពត GI ៤.៣%',
+      'គ្មានទឹកដោះគោ (ស្រោបទឹកគ្រាប់ស្វាយចន្ទី) • ថង់ឈរមានរ៉ូត ៥០g',
       'តម្លៃសមរម្យត្រឹម $1.25 (៥,១០០ ៛) ក្នុងមួយកញ្ចប់'
     ],
     highlightsEn: [
-      '100% Authentic GI Kampot Black Pepper',
-      '50g matte black resealable pouch',
+      '91.0% Whole WW180 Cashews • 4.3% GI Kampot Black Pepper',
+      'Dairy-free cashew milk glaze • 50g sealed standing zipper pouch',
       'Official price: $1.25 per pouch'
     ],
     highlightsKo: [
-      '100% 정품 캄폿 GI 유기농 흑후추 사용',
-      '50g 매트 블랙 지퍼 밀봉 파우치',
+      '통캐슈넛 WW180 91.0% • GI 캄폿 흑후추 4.3%',
+      '유제품 무첨가 캐슈 밀크 코팅 • 50g 밀폐 지퍼 파우치',
       '공식 수출 단가: $1.25 / 팩'
     ]
   },
 
-  // 4. 50g = $0.65 GI Kampot Black Pepper Coated Cashews - Broken / BB Grade (Black Pouch)
+  // 4. 50g = $0.65 GI Kampot Black Pepper Coated Broken Cashew Kernels (Broken Grade)
   {
     id: 'pepper-broken-pouch-50g',
-    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI - ចំណាត់ថ្នាក់បំណែក (កញ្ចប់ ៥០g)',
-    nameEn: 'GI Kampot Black Pepper Coated Cashews - Broken Grade (50g Pouch)',
-    nameKo: '캄폿 GI 흑후추 코팅 캐슈넛 - 스플릿 가공용 (50g 파우치)',
+    nameKh: 'ស្វាយចន្ទីបំបែកស្រោបម្រេចខ្មៅកំពត GI',
+    nameEn: 'GI Kampot Pepper Coated Broken Cashew Kernels (Broken Grade)',
+    nameKo: 'GI 캄폿 흑후추 코팅 조각 캐슈넛 (브로큰 등급 • 50g)',
     category: 'pouches',
     priceUsd: 0.65,
     weight: '50g',
-    packageType: '50g Matte Black Pouch with Window',
+    packageType: '50g Standing Zipper Pouch',
     badgeKh: '៥០g = $0.65 (២,៧០០ ៛)',
     badgeEn: '50g = $0.65',
     badgeKo: '50g = $0.65',
     imageSrc: '/images/mayany_pepper_broken_pouch_50g.jpg',
-    descriptionKh: 'គ្រាប់ស្វាយចន្ទីបំណែក (Broken / Split Kernels) ស្រោបម្រេចខ្មៅកំពត GI កញ្ចប់ ៥០ ក្រាម រសជាតិឈ្ងុយឆ្ងាញ់ដូចគ្នា តម្លៃសន្សំសំចៃត្រឹម $0.65។',
-    descriptionEn: 'Broken / split grade cashew pieces coated with GI Kampot black pepper in 50g pouch. Great value gourmet condiment.',
-    descriptionKo: '최고급 캄폿 GI 흑후추를 입힌 가성비 최고의 스플릿/부서진 캐슈넛. 요리용 토핑, 제과제빵, 가성비 스낵으로 탁월합니다.',
+    descriptionKh: 'ស្វាយចន្ទីបំបែកស្រោបម្រេចខ្មៅកំពត GI ធ្វើពីគ្រាប់ស្វាយចន្ទីបំបែកថ្នាក់ Broken អាំងស្រួយ ហើយស្រោបដោយម្រេចខ្មៅកំពត GI ពិតប្រាកដ ក្នុងថង់ឈរមានរ៉ូត ៥០ ក្រាម (តម្លៃសមរម្យ $0.65)។',
+    descriptionEn: 'Crispy roasted broken-grade cashews coated with GI Kampot black pepper (dairy-free cashew milk glaze) in a convenient 50g standing zipper pouch ($0.65).',
+    descriptionKo: '바삭하게 구운 브로큰 등급 캐슈넛에 GI 캄폿 흑후추와 천연 캐슈 밀크 코팅을 입힌 50g 스탠드형 지퍼 파우치 제품 ($0.65).',
     highlightsKh: [
-      'ចំណាត់ថ្នាក់គ្រាប់បំណែក BB Broken Grade',
-      'ស្រោបម្រេចខ្មៅកំពត GI ឈ្ងុយហឹរដូចគ្នា',
-      'តម្លៃសន្សំសំចៃពិសេសត្រឹម $0.65 (២,៧០០ ៛) ក្នុងមួយកញ្ចប់'
+      'គ្រាប់ស្វាយចន្ទីបំបែក (Broken) ៩១.០% • ម្រេចខ្មៅកំពត GI ៤.៣%',
+      'គ្មានទឹកដោះគោ (ស្រោបដោយទឹកគ្រាប់ស្វាយចន្ទី) • ថង់ឈរមានរ៉ូត ៥០g',
+      'តម្លៃសមរម្យ $0.65 (២,៧០០ ៛) — ថោកជាងគ្រាប់ទាំងមូល ៤០-៥០%'
     ],
     highlightsEn: [
-      'Broken / Split kernel grade',
-      'Coated with GI Kampot black pepper',
-      'Exceptional value: $0.65 per pouch'
+      '91.0% Broken Cashews • 4.3% GI Kampot Black Pepper',
+      'Dairy-free cashew milk glaze • 50g standing zipper pouch',
+      '40–50% more affordable ($0.65) while reducing food waste'
     ],
     highlightsKo: [
-      '스플릿/부서진 캐슈넛 알뜰 가성비 등급',
-      '고급 캄폿 GI 흑후추 정품 코팅',
-      '파격 특가: $0.65 / 팩'
+      '조각 캐슈넛 91.0% • GI 캄폿 흑후추 4.3% 고밀착 코팅',
+      '유제품 무첨가 캐슈 밀크 코팅 • 50g 스탠드 지퍼 파우치',
+      '합리적 가격 $0.65 (통캐슈넛 대비 40~50% 절감)'
     ]
   },
 
@@ -329,37 +330,37 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     ]
   },
 
-  // 9. 175g = $4.00 GI Kampot Black Pepper Coated Cashew Kernels (175g PET Jar)
+  // 9. 175g = $4.00 GI Kampot Black Pepper Coated Cashew Kernels (175g Sealed PET Jar)
   {
     id: 'pepper-jar-175g',
-    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI (កំប៉ុង PET ១៧៥g)',
-    nameEn: 'GI Kampot Black Pepper Coated Cashew Kernels (175g PET Jar)',
-    nameKo: '캄폿 GI 유기농 흑후추 코팅 캐슈넛 (175g 밀폐 PET 용기)',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI',
+    nameEn: 'GI Kampot Black Pepper Coated Cashew Kernels',
+    nameKo: 'GI 캄폿 흑후추 코팅 통 캐슈넛 (WW180 • 175g PET 용기)',
     category: 'jars',
     priceUsd: 4.00,
     weight: '175g',
-    packageType: '175g Clear Induction Sealed PET Jar',
+    packageType: '175g Sealed PET Jar',
     badgeKh: '១៧៥g = $4.00 (១៦,៤០០ ៛)',
     badgeEn: '175g = $4.00',
     badgeKo: '175g = $4.00',
     imageSrc: '/images/mayany_pepper_jar_175g.png',
-    descriptionKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI កំប៉ុង PET ១៧៥ ក្រាម គ្រាប់ធំៗ ឈ្ងុយហឹរស្រទន់ ជម្រើសពេញនិយមបំផុតរបស់វិនិយោគិនកូរ៉េ & ភោជនីយដ្ឋានចក្រភពអង់គ្លេស។',
-    descriptionEn: 'GI Kampot black pepper coated whole cashews in 175g PET jar. Top favorite of Korean venture investors & UK restaurants.',
-    descriptionKo: '한국 스타트업 투자자와 영국 레스토랑이 극찬한 대표 시그니처 제품. 정품 캄폿 GI 흑후추를 입힌 통 캐슈넛 (175g 밀폐 PET 용기).',
+    descriptionKh: 'ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI ធ្វើពីគ្រាប់ស្វាយចន្ទីទាំងមូលថ្នាក់ WW180 អាំងស្រួយ និងស្រោបដោយម្រេចខ្មៅកំពត GI ពិតប្រាកដ ក្នុងកំប៉ុង PET ១៧៥ ក្រាម បិទជិត រក្សាភាពស្រួយ (ពេញនិយមដោយវិនិយោគិនកូរ៉េ និងភោជនីយដ្ឋានចក្រភពអង់គ្លេស)។',
+    descriptionEn: 'Whole WW180 roasted cashew kernels coated with authentic GI Kampot black pepper (dairy-free cashew milk glaze, minimal sugar & salt) in a 175g sealed PET jar. Top favorite of Korean venture investors & UK restaurants.',
+    descriptionKo: '바삭하게 구운 최상급 통캐슈넛(WW180)에 GI 캄폿 흑후추와 천연 캐슈 밀크 코팅을 입힌 175g 밀폐 PET 용기 제품. 한국 벤처투자사와 영국 레스토랑이 극찬한 시그니처입니다.',
     highlightsKh: [
-      'កំប៉ុង PET ១៧៥ ក្រាម បិទជិតខ្យល់ Induction Seal',
-      'ម្រេចខ្មៅកំពត GI សុទ្ធ ១០០%',
-      'តម្លៃផ្លូវការ: $4.00 (១៦,៤០០ ៛) ក្នុងមួយកំប៉ុង'
+      'គ្រាប់ស្វាយចន្ទី WW180 ៩៥.០% • ម្រេចខ្មៅកំពត GI ៤.៧%',
+      'គ្មានទឹកដោះគោ (ស្រោបទឹកគ្រាប់ស្វាយចន្ទី) • ស្ករ និងអំបិលតិចបំផុត',
+      'តម្លៃផ្លូវការ: $4.00 (១៦,៤០០ ៛) ក្នុងមួយកំប៉ុង PET បិទជិត'
     ],
     highlightsEn: [
-      '175g clear PET jar with induction seal',
-      '100% Authentic GI Kampot Black Pepper',
-      'Official price: $4.00 per jar (Favorite of Korean venture investors & UK restaurants)'
+      '95.0% Whole WW180 Cashews • 4.7% GI Kampot Black Pepper',
+      'Dairy-free cashew milk glaze • Minimal sugar (0.3%) & salt (0.02%)',
+      'Official price: $4.00 per 175g sealed PET jar'
     ],
     highlightsKo: [
-      '175g 밀폐 PET 용기 & 신선도 보존 실링',
-      '한국 벤처투자사 & 영국 레스토랑 인기 1위',
-      '공식 수출 단가: $4.00 / 개'
+      '통캐슈넛 WW180 95.0% • GI 캄폿 흑후추 4.7%',
+      '유제품 무첨가 캐슈 밀크 코팅 • 설탕/소금 최소화 배합',
+      '공식 수출 단가: $4.00 / 175g 밀폐 PET 용기'
     ],
     popularWith: 'Korean Investors & UK Restaurants'
   }
@@ -408,15 +409,15 @@ const getJapaneseHighlights = (id: string, weight: string, priceUsd: number): st
       ];
     case 'pepper-pouch-50g':
       return [
-        '100% カンボジア原産 カンポットGI真正黒胡椒使用',
-        '50g マットブラックチャック袋（中身の見える窓付き）',
+        '大粒WW180 91.0% • 本場GIカンポット黒胡椒 4.3%',
+        '乳製品不使用（カシューミルク仕込み）• 50g密閉チャック袋',
         `公式価格: $1.25 / 1袋（約${yenPrice}）`
       ];
     case 'pepper-broken-pouch-50g':
       return [
-        'ブロークン / スプリット等級（お料理・トッピングに最適）',
-        'カンポットGI黒胡椒を贅沢にコーティング',
-        `特別価格: $0.65 / 1袋（約${yenPrice}）`
+        '割れカシューナッツ 91.0% • GIカンポット黒胡椒 4.3%',
+        '乳製品不使用（カシューミルク仕込み）• 50gチャック付き袋',
+        `丸粒より40〜50%お得: $0.65 / 1袋（約${yenPrice}）`
       ];
     case 'cashew-milk-1l':
       return [
@@ -448,9 +449,9 @@ const getJapaneseHighlights = (id: string, weight: string, priceUsd: number): st
       ];
     case 'pepper-jar-175g':
       return [
-        '100% 本場カンポットGI黒胡椒使用、深い芳香と余韻',
-        '175g 透明PET密閉ジャー（安心の品質保持シール）',
-        `公式価格: $4.00 / 1個（約${yenPrice}）`
+        '大粒WW180 95.0% • 本場GIカンポット黒胡椒 4.7%',
+        '乳製品不使用（カシューミルク仕込み）• 砂糖・塩最小限',
+        `公式価格: $4.00 / 175g密閉PETジャー（約${yenPrice}）`
       ];
       default:
         return [
@@ -478,15 +479,15 @@ const getFrenchHighlights = (id: string, _weight: string, priceUsd: number): str
       ];
     case 'pepper-pouch-50g':
       return [
-        '100% Poivre Noir de Kampot IGP authentique',
-        'Sachet noir mat 50 g avec zip fraîcheur refermable',
+        '91,0% Cajou entier WW180 • 4,3% Poivre Noir de Kampot IGP',
+        'Sans produits laitiers (lait de cajou) • Sachet zip 50 g',
         `Prix officiel : $1.25 / sachet (≈ ${eurPrice})`
       ];
     case 'pepper-broken-pouch-50g':
       return [
-        'Grade brisures (BB) idéal pour cuisine, salades et pâtisserie',
-        'Enrobage authentique au Poivre Noir de Kampot IGP',
-        `Offre avantageuse : $0.65 / sachet (≈ ${eurPrice})`
+        '91,0% Brisures de cajou • 4,3% Poivre Noir de Kampot IGP',
+        'Sans produits laitiers (lait de cajou) • Sachet zip 50 g',
+        `40 à 50 % plus abordable : $0.65 / sachet (≈ ${eurPrice})`
       ];
     case 'cashew-milk-1l':
       return [
@@ -518,9 +519,9 @@ const getFrenchHighlights = (id: string, _weight: string, priceUsd: number): str
       ];
     case 'pepper-jar-175g':
       return [
-        '100% Poivre Noir de Kampot IGP & noix géantes WW180',
-        'Bocal PET transparent 175 g hermétique',
-        `Prix officiel : $4.00 / bocal (≈ ${eurPrice})`
+        '95,0% Cajou entier WW180 • 4,7% Poivre Noir de Kampot IGP',
+        'Sans produits laitiers (lait de cajou) • Sucre & sel minimes',
+        `Prix officiel : $4.00 / bocal PET 175 g (≈ ${eurPrice})`
       ];
     default:
       return [
@@ -544,6 +545,8 @@ export default function MayanyStore({
   const [currency, setCurrency] = useState<Currency>('KHR');
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'pouches' | 'jars' | 'beverage'>('all');
   const [selectedPreviewImage, setSelectedPreviewImage] = useState<string | null>(null);
+  const [selectedStudentFlavor, setSelectedStudentFlavor] = useState<string>('pepper');
+  const [selectedOfficeFlavor, setSelectedOfficeFlavor] = useState<string>('pepper');
   
   // Cart state: Record<productId, quantity>
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -1151,6 +1154,205 @@ Sent via mayanyenterprise.com storefront`;
           );
         })}
       </div>
+
+      {/* 3B. STUDENT STUDY SNACK SECTION (30g Pouch — Gold, White & Black Mobile-First Layout) */}
+      {(() => {
+        const brownButton = 'bg-amber-900 text-white border-amber-950';
+        const whiteButton = 'bg-white text-slate-900 border-amber-900';
+        const studentFlavors = [
+          { id: 'chili', label: 'chili', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
+          { id: 'sugar', label: 'sugar', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
+          { id: 'pepper', label: 'pepper', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
+          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
+          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+        ];
+        const activeFlavor = studentFlavors.find((f) => f.id === selectedStudentFlavor) || studentFlavors[2];
+
+        return (
+          <section
+            id="student-study-snack"
+            className="bg-white rounded-3xl border-2 border-amber-400/70 shadow-xl overflow-hidden text-left scroll-mt-24"
+          >
+            {/* Large Product Photo at the Top of the Section */}
+            <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 flex items-center justify-center border-b-2 border-amber-400/60">
+              <div className="w-full max-w-md bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center">
+                <img
+                  src={activeFlavor.img}
+                  alt="MAYANY 30 g cashew pouch"
+                  onClick={() => setSelectedPreviewImage(activeFlavor.img)}
+                  className="w-full h-64 sm:h-80 object-contain cursor-pointer transition-transform duration-300 hover:scale-105"
+                />
+              </div>
+              <img
+                src="/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg"
+                alt="MAYANY"
+                className="absolute top-4 right-4 h-11 w-11 sm:h-14 sm:w-14 rounded-full object-cover ring-2 ring-amber-400 shadow-lg bg-white"
+              />
+            </div>
+
+            {/* Content Area */}
+            <div className="p-5 sm:p-8 space-y-5 bg-white">
+              {/* Headline & First Sentence */}
+              <div className="space-y-2.5">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug">
+                  Your study snack, ready for your backpack
+                </h2>
+                <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
+                  Tasty cashews in a small 30 g pouch that fits in your bag, opens easily and is ready to eat.
+                </p>
+              </div>
+
+              {/* 8 Flavors as Small Tags / Buttons */}
+              <div className="bg-amber-50/70 border border-amber-300 rounded-2xl p-4 sm:p-5 space-y-3">
+                <p className="text-xs sm:text-sm font-bold text-slate-950">
+                  Choose your flavor: chili, sugar, pepper, chocolate, wasabi, ginger, cheese or garlic.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {studentFlavors.map((flavor) => {
+                    const isSelected = selectedStudentFlavor === flavor.id;
+                    return (
+                      <button
+                        key={flavor.id}
+                        type="button"
+                        onClick={() => setSelectedStudentFlavor(flavor.id)}
+                        className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-all cursor-pointer capitalize shadow-2xs ${flavor.bg} ${
+                          isSelected ? 'ring-2 ring-amber-400 ring-offset-2 scale-105' : 'opacity-90 hover:opacity-100'
+                        }`}
+                      >
+                        {flavor.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Short Line with Simple Icons (Backpack, Energy, Price Tag) */}
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center gap-3">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="w-8 h-8 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center">
+                    <Backpack size={16} />
+                  </span>
+                  <span className="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center">
+                    <Zap size={16} />
+                  </span>
+                  <span className="w-8 h-8 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center">
+                    <Tag size={16} />
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">
+                  Cashews give you protein and energy for your study day, at a price that is easy to afford.
+                </p>
+              </div>
+
+              {/* Small Minimart Banner at the End */}
+              <div className="bg-slate-950 text-white border-2 border-amber-400 rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg"
+                    alt="MAYANY"
+                    className="h-9 w-9 rounded-full object-cover ring-1 ring-amber-400 shrink-0 bg-white"
+                  />
+                  <span className="text-sm sm:text-base font-extrabold text-amber-300">
+                    Ask for MAYANY at your nearby minimart.
+                  </span>
+                </div>
+                <Store size={18} className="text-amber-400 shrink-0" />
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* 3C. OFFICE WORKERS TEA & COFFEE BREAK SECTION (30g Pouch — Gold, White & Black Mobile-First Layout) */}
+      {(() => {
+        const brownButton = 'bg-amber-900 text-white border-amber-950';
+        const whiteButton = 'bg-white text-slate-900 border-amber-900';
+        const officeFlavors = [
+          { id: 'chili', label: 'chili', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
+          { id: 'sugar', label: 'sugar', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
+          { id: 'pepper', label: 'pepper', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
+          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
+          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+        ];
+        const activeFlavor = officeFlavors.find((f) => f.id === selectedOfficeFlavor) || officeFlavors[2];
+
+        return (
+          <section
+            id="office-break-snack"
+            className="bg-white rounded-3xl border-2 border-amber-400/70 shadow-xl overflow-hidden text-left scroll-mt-24"
+          >
+            {/* Product Photo at the Top of the Section */}
+            <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 flex items-center justify-center border-b-2 border-amber-400/60">
+              <div className="w-full max-w-md bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center">
+                <img
+                  src={activeFlavor.img}
+                  alt="MAYANY 30 g cashew pouch"
+                  onClick={() => setSelectedPreviewImage(activeFlavor.img)}
+                  className="w-full h-64 sm:h-80 object-contain cursor-pointer transition-transform duration-300 hover:scale-105"
+                />
+              </div>
+              <img
+                src="/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg"
+                alt="MAYANY"
+                className="absolute top-4 right-4 h-11 w-11 sm:h-14 sm:w-14 rounded-full object-cover ring-2 ring-amber-400 shadow-lg bg-white"
+              />
+            </div>
+
+            {/* Content Area */}
+            <div className="p-5 sm:p-8 space-y-5 bg-white">
+              {/* Headline & First Sentence */}
+              <div className="space-y-2.5">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug">
+                  Your tea and coffee break, made better
+                </h2>
+                <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
+                  Tasty cashews in a small 30 g pouch, a snack to enjoy with your tea or coffee.
+                </p>
+              </div>
+
+              {/* 8 Flavors as Small Two-Color Buttons */}
+              <div className="bg-amber-50/70 border border-amber-300 rounded-2xl p-4 sm:p-5 space-y-3">
+                <p className="text-xs sm:text-sm font-bold text-slate-950">
+                  Choose your flavor: chili, sugar, pepper, chocolate, wasabi, ginger, cheese or garlic.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {officeFlavors.map((flavor) => {
+                    const isSelected = selectedOfficeFlavor === flavor.id;
+                    return (
+                      <button
+                        key={flavor.id}
+                        type="button"
+                        onClick={() => setSelectedOfficeFlavor(flavor.id)}
+                        className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-all cursor-pointer capitalize shadow-2xs ${flavor.bg} ${
+                          isSelected ? 'ring-2 ring-amber-400 ring-offset-2 scale-105' : 'opacity-90 hover:opacity-100'
+                        }`}
+                      >
+                        {flavor.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Short Line with Simple Coffee Cup Icon */}
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center gap-3">
+                <span className="w-9 h-9 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shrink-0">
+                  <Coffee size={18} />
+                </span>
+                <p className="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed">
+                  Cashews give you protein and energy for your work day.
+                </p>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* 4. ABOUT MAYANY ENTERPRISE (អំពីសហគ្រាស ម៉ាយ៉ានី / 마얀 엔터프라이즈 소개) */}
       <section 
