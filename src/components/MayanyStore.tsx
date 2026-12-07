@@ -366,6 +366,78 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   }
 ];
 
+const POUCHES_30G_CATALOG = [
+  {
+    id: 'cheese-pouch-30g',
+    flavorId: 'cheese',
+    label: 'Cheese',
+    nameEn: 'Cheese Coated Cashew Kernels (30g)',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបឈីស (៣០g)',
+    nameKo: '치즈 코팅 캐슈넛 (30g)',
+    nameJa: 'チーズカシューナッツ (30g)',
+    nameFr: 'Noix de Cajou au Fromage (30g)',
+    priceUsd: 0.85,
+    weight: '30g',
+    imageSrc: '/assets/aistudio/image_34a8645c.png'
+  },
+  {
+    id: 'garlic-pouch-30g',
+    flavorId: 'garlic',
+    label: 'Garlic',
+    nameEn: 'Garlic Coated Cashew Kernels (30g)',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបខ្ទឹមស (៣០g)',
+    nameKo: '갈릭 코팅 캐슈넛 (30g)',
+    nameJa: 'ガーリックカシューナッツ (30g)',
+    nameFr: 'Noix de Cajou à l\'Ail (30g)',
+    priceUsd: 0.85,
+    weight: '30g',
+    imageSrc: '/assets/aistudio/image_f4ebf7fe.png'
+  },
+  {
+    id: 'wasabi-pouch-30g',
+    flavorId: 'wasabi',
+    label: 'Wasabi',
+    nameEn: 'Wasabi Coated Cashew Kernels (30g)',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបវ៉ាសាប៊ី (៣០g)',
+    nameKo: '와사비 코팅 캐슈넛 (30g)',
+    nameJa: 'わさびカシューナッツ (30g)',
+    nameFr: 'Noix de Cajou au Wasabi (30g)',
+    priceUsd: 0.85,
+    weight: '30g',
+    imageSrc: '/assets/aistudio/image_6b67ee6d.png'
+  },
+  {
+    id: 'chocolate-pouch-30g',
+    flavorId: 'chocolate',
+    label: 'Chocolate',
+    nameEn: 'Chocolate Coated Cashew Kernels (30g)',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបសូកូឡា (៣០g)',
+    nameKo: '초콜릿 코팅 캐슈넛 (30g)',
+    nameJa: 'チョコレートカシューナッツ (30g)',
+    nameFr: 'Noix de Cajou au Chocolat (30g)',
+    priceUsd: 0.85,
+    weight: '30g',
+    imageSrc: '/assets/aistudio/image_2bafa388.png'
+  },
+  {
+    id: 'ginger-pouch-30g',
+    flavorId: 'ginger',
+    label: 'Ginger',
+    nameEn: 'Ginger Coated Cashew Kernels (30g)',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបខ្ញី (៣០g)',
+    nameKo: '진저 코팅 캐슈넛 (30g)',
+    nameJa: 'ジンジャーカシューナッツ (30g)',
+    nameFr: 'Noix de Cajou au Gingembre (30g)',
+    priceUsd: 0.85,
+    weight: '30g',
+    imageSrc: '/assets/aistudio/image_32853259.png'
+  }
+];
+
+const findAnyStoreItem = (id: string) =>
+  STORE_PRODUCTS.find((item) => item.id === id) ||
+  POUCHES_30G_CATALOG.find((item) => item.id === id);
+
 type Currency = 'USD' | 'EUR' | 'KRW' | 'GBP' | 'KHR' | 'JPY';
 
 const CURRENCY_RATES: Record<Currency, { symbol: string; rate: number; label: string }> = {
@@ -545,8 +617,8 @@ export default function MayanyStore({
   const [currency, setCurrency] = useState<Currency>('KHR');
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'pouches' | 'jars' | 'beverage'>('all');
   const [selectedPreviewImage, setSelectedPreviewImage] = useState<string | null>(null);
-  const [selectedStudentFlavor, setSelectedStudentFlavor] = useState<string>('pepper');
-  const [selectedOfficeFlavor, setSelectedOfficeFlavor] = useState<string>('pepper');
+  const [selectedStudentFlavor, setSelectedStudentFlavor] = useState<string>('cheese');
+  const [selectedOfficeFlavor, setSelectedOfficeFlavor] = useState<string>('cheese');
   
   // Cart state: Record<productId, quantity>
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -632,7 +704,7 @@ export default function MayanyStore({
 
   const totalCartItems = Object.values(cart).reduce((a, b) => a + b, 0);
   const totalCartUsd = Object.entries(cart).reduce((sum, [id, qty]) => {
-    const p = STORE_PRODUCTS.find((item) => item.id === id);
+    const p = findAnyStoreItem(id);
     return sum + (p ? p.priceUsd * qty : 0);
   }, 0);
 
@@ -643,7 +715,7 @@ export default function MayanyStore({
   // Generate WhatsApp Order Link
   const buildWhatsAppMessage = () => {
     const itemsList = Object.entries(cart).map(([id, qty]) => {
-      const p = STORE_PRODUCTS.find((item) => item.id === id);
+      const p = findAnyStoreItem(id);
       const reg = MAYANY_PRODUCT_REGISTRY.find(r => r.id === id || r.aliases?.includes(id));
       const name = isFrench ? (p?.nameFr || reg?.nameFr || p?.nameEn) : isJapanese ? (p?.nameJa || p?.nameEn) : isKorean ? p?.nameKo : isKhmer ? p?.nameKh : p?.nameEn;
       return `• ${qty}x ${name || id} (${p ? '$' + (p.priceUsd * qty).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ''})`;
@@ -696,7 +768,7 @@ Sent via mayanyenterprise.com storefront`;
       orderNotes,
       paymentPreference,
       items: Object.entries(cart).map(([id, qty]) => {
-        const prod = STORE_PRODUCTS.find((p) => p.id === id);
+        const prod = findAnyStoreItem(id);
         return {
           productId: id,
           nameEn: prod?.nameEn,
@@ -1163,29 +1235,76 @@ Sent via mayanyenterprise.com storefront`;
           { id: 'chili', label: 'chili', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
           { id: 'sugar', label: 'sugar', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
           { id: 'pepper', label: 'pepper', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
-          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
-          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/assets/aistudio/image_2bafa388.png' },
+          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/image_6b67ee6d.png' },
+          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/image_32853259.png' },
+          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/image_34a8645c.png' },
+          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/image_f4ebf7fe.png' },
         ];
-        const activeFlavor = studentFlavors.find((f) => f.id === selectedStudentFlavor) || studentFlavors[2];
+        const activeFlavor = studentFlavors.find((f) => f.id === selectedStudentFlavor) || studentFlavors[6];
 
         return (
           <section
             id="student-study-snack"
             className="bg-white rounded-3xl border-2 border-amber-400/70 shadow-xl overflow-hidden text-left scroll-mt-24"
           >
-            {/* Large Product Photo at the Top of the Section */}
-            <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 flex items-center justify-center border-b-2 border-amber-400/60">
-              <div className="w-full max-w-md bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center">
+            {/* 5 Flavored 30 g Pouches Showcase Box ($0.85 USD each) at the Top */}
+            <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 space-y-4 border-b-2 border-amber-400/60">
+              <div className="w-full max-w-md mx-auto bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center relative">
                 <img
                   src={activeFlavor.img}
                   alt="MAYANY 30 g cashew pouch"
                   onClick={() => setSelectedPreviewImage(activeFlavor.img)}
-                  className="w-full h-64 sm:h-80 object-contain cursor-pointer transition-transform duration-300 hover:scale-105"
+                  className="w-full h-60 sm:h-72 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl"
                 />
+                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-amber-400 text-xs font-extrabold font-mono shadow">
+                  30g • $0.85 USD
+                </span>
               </div>
+
+              {/* 5 New Flavored 30g Pouches Row ($0.85 USD each, No QR) */}
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                {POUCHES_30G_CATALOG.map((pouch) => {
+                  const isActive = selectedStudentFlavor === pouch.flavorId;
+                  const qty = cart[pouch.id] || 0;
+                  return (
+                    <div
+                      key={pouch.id}
+                      onClick={() => setSelectedStudentFlavor(pouch.flavorId)}
+                      className={`bg-white rounded-2xl p-2.5 border-2 transition cursor-pointer flex flex-col justify-between gap-2 ${
+                        isActive ? 'border-amber-400 ring-2 ring-amber-400/60 shadow-lg' : 'border-slate-700 hover:border-amber-300'
+                      }`}
+                    >
+                      <img
+                        src={pouch.imageSrc}
+                        alt={pouch.nameEn}
+                        className="w-full h-24 sm:h-28 object-cover rounded-xl bg-slate-50"
+                      />
+                      <div className="space-y-1">
+                        <div className="text-xs font-extrabold text-slate-950 truncate">
+                          {pouch.label} (30g)
+                        </div>
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-xs font-black text-amber-800 font-mono">
+                            $0.85 USD
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              addToCart(pouch.id, 1);
+                            }}
+                            className="px-2 py-1 rounded-lg bg-slate-950 hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-[10px] font-bold transition cursor-pointer"
+                          >
+                            {qty > 0 ? `+1 (${qty})` : '+ Order'}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
               <img
                 src="/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg"
                 alt="MAYANY"
@@ -1274,29 +1393,76 @@ Sent via mayanyenterprise.com storefront`;
           { id: 'chili', label: 'chili', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
           { id: 'sugar', label: 'sugar', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
           { id: 'pepper', label: 'pepper', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
-          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
-          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
+          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/assets/aistudio/image_2bafa388.png' },
+          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/image_6b67ee6d.png' },
+          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/image_32853259.png' },
+          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/image_34a8645c.png' },
+          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/image_f4ebf7fe.png' },
         ];
-        const activeFlavor = officeFlavors.find((f) => f.id === selectedOfficeFlavor) || officeFlavors[2];
+        const activeFlavor = officeFlavors.find((f) => f.id === selectedOfficeFlavor) || officeFlavors[6];
 
         return (
           <section
             id="office-break-snack"
             className="bg-white rounded-3xl border-2 border-amber-400/70 shadow-xl overflow-hidden text-left scroll-mt-24"
           >
-            {/* Product Photo at the Top of the Section */}
-            <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 flex items-center justify-center border-b-2 border-amber-400/60">
-              <div className="w-full max-w-md bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center">
+            {/* 5 Flavored 30 g Pouches Showcase Box ($0.85 USD each) at the Top */}
+            <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 space-y-4 border-b-2 border-amber-400/60">
+              <div className="w-full max-w-md mx-auto bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center relative">
                 <img
                   src={activeFlavor.img}
                   alt="MAYANY 30 g cashew pouch"
                   onClick={() => setSelectedPreviewImage(activeFlavor.img)}
-                  className="w-full h-64 sm:h-80 object-contain cursor-pointer transition-transform duration-300 hover:scale-105"
+                  className="w-full h-60 sm:h-72 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl"
                 />
+                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-amber-400 text-xs font-extrabold font-mono shadow">
+                  30g • $0.85 USD
+                </span>
               </div>
+
+              {/* 5 New Flavored 30g Pouches Row ($0.85 USD each, No QR) */}
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                {POUCHES_30G_CATALOG.map((pouch) => {
+                  const isActive = selectedOfficeFlavor === pouch.flavorId;
+                  const qty = cart[pouch.id] || 0;
+                  return (
+                    <div
+                      key={pouch.id}
+                      onClick={() => setSelectedOfficeFlavor(pouch.flavorId)}
+                      className={`bg-white rounded-2xl p-2.5 border-2 transition cursor-pointer flex flex-col justify-between gap-2 ${
+                        isActive ? 'border-amber-400 ring-2 ring-amber-400/60 shadow-lg' : 'border-slate-700 hover:border-amber-300'
+                      }`}
+                    >
+                      <img
+                        src={pouch.imageSrc}
+                        alt={pouch.nameEn}
+                        className="w-full h-24 sm:h-28 object-cover rounded-xl bg-slate-50"
+                      />
+                      <div className="space-y-1">
+                        <div className="text-xs font-extrabold text-slate-950 truncate">
+                          {pouch.label} (30g)
+                        </div>
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-xs font-black text-amber-800 font-mono">
+                            $0.85 USD
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              addToCart(pouch.id, 1);
+                            }}
+                            className="px-2 py-1 rounded-lg bg-slate-950 hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-[10px] font-bold transition cursor-pointer"
+                          >
+                            {qty > 0 ? `+1 (${qty})` : '+ Order'}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
               <img
                 src="/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg"
                 alt="MAYANY"
@@ -2027,7 +2193,7 @@ Sent via mayanyenterprise.com storefront`;
                   ) : (
                     <div className="space-y-3">
                       {Object.entries(cart).map(([id, qty]) => {
-                        const product = STORE_PRODUCTS.find((p) => p.id === id);
+                        const product = findAnyStoreItem(id);
                         if (!product) return null;
                         const reg = MAYANY_PRODUCT_REGISTRY.find(r => r.id === product.id || r.aliases?.includes(product.id));
                         const pName = isFrench ? (product.nameFr || reg?.nameFr || product.nameEn) : isJapanese ? (product.nameJa || reg?.nameJa || product.nameEn) : isKorean ? product.nameKo : isKhmer ? product.nameKh : product.nameEn;
