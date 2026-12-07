@@ -377,6 +377,7 @@ const POUCHES_30G_CATALOG = [
     nameJa: 'チーズカシューナッツ (30g)',
     nameFr: 'Noix de Cajou au Fromage (30g)',
     priceUsd: 0.85,
+    priceKhr: 3500,
     weight: '30g',
     imageSrc: '/assets/aistudio/image_34a8645c.png'
   },
@@ -390,6 +391,7 @@ const POUCHES_30G_CATALOG = [
     nameJa: 'ガーリックカシューナッツ (30g)',
     nameFr: 'Noix de Cajou à l\'Ail (30g)',
     priceUsd: 0.85,
+    priceKhr: 3500,
     weight: '30g',
     imageSrc: '/assets/aistudio/image_f4ebf7fe.png'
   },
@@ -403,6 +405,7 @@ const POUCHES_30G_CATALOG = [
     nameJa: 'わさびカシューナッツ (30g)',
     nameFr: 'Noix de Cajou au Wasabi (30g)',
     priceUsd: 0.85,
+    priceKhr: 3500,
     weight: '30g',
     imageSrc: '/assets/aistudio/image_6b67ee6d.png'
   },
@@ -416,6 +419,7 @@ const POUCHES_30G_CATALOG = [
     nameJa: 'チョコレートカシューナッツ (30g)',
     nameFr: 'Noix de Cajou au Chocolat (30g)',
     priceUsd: 0.85,
+    priceKhr: 3500,
     weight: '30g',
     imageSrc: '/assets/aistudio/image_2bafa388.png'
   },
@@ -429,6 +433,7 @@ const POUCHES_30G_CATALOG = [
     nameJa: 'ジンジャーカシューナッツ (30g)',
     nameFr: 'Noix de Cajou au Gingembre (30g)',
     priceUsd: 0.85,
+    priceKhr: 3500,
     weight: '30g',
     imageSrc: '/assets/aistudio/image_32853259.png'
   }
@@ -1258,11 +1263,11 @@ Sent via mayanyenterprise.com storefront`;
                   className="w-full h-60 sm:h-72 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl"
                 />
                 <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-amber-400 text-xs font-extrabold font-mono shadow">
-                  30g • $0.85 USD
+                  30g • $0.85 USD / 3,500 ៛
                 </span>
               </div>
 
-              {/* 5 New Flavored 30g Pouches Row ($0.85 USD each, No QR) */}
+              {/* 5 New Flavored 30g Pouches Row ($0.85 USD / 3,500 ៛ each, No QR) */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                 {POUCHES_30G_CATALOG.map((pouch) => {
                   const isActive = selectedStudentFlavor === pouch.flavorId;
@@ -1285,9 +1290,14 @@ Sent via mayanyenterprise.com storefront`;
                           {pouch.label} (30g)
                         </div>
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-xs font-black text-amber-800 font-mono">
-                            $0.85 USD
-                          </span>
+                          <div className="leading-tight">
+                            <span className="text-xs font-black text-amber-800 font-mono block">
+                              $0.85 USD
+                            </span>
+                            <span className="text-[11px] font-bold text-slate-700 font-mono block">
+                              3,500 ៛
+                            </span>
+                          </div>
                           <button
                             type="button"
                             onClick={(e) => {
@@ -1416,11 +1426,11 @@ Sent via mayanyenterprise.com storefront`;
                   className="w-full h-60 sm:h-72 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl"
                 />
                 <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-amber-400 text-xs font-extrabold font-mono shadow">
-                  30g • $0.85 USD
+                  30g • $0.85 USD / 3,500 ៛
                 </span>
               </div>
 
-              {/* 5 New Flavored 30g Pouches Row ($0.85 USD each, No QR) */}
+              {/* 5 New Flavored 30g Pouches Row ($0.85 USD / 3,500 ៛ each, No QR) */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                 {POUCHES_30G_CATALOG.map((pouch) => {
                   const isActive = selectedOfficeFlavor === pouch.flavorId;
@@ -1443,9 +1453,14 @@ Sent via mayanyenterprise.com storefront`;
                           {pouch.label} (30g)
                         </div>
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-xs font-black text-amber-800 font-mono">
-                            $0.85 USD
-                          </span>
+                          <div className="leading-tight">
+                            <span className="text-xs font-black text-amber-800 font-mono block">
+                              $0.85 USD
+                            </span>
+                            <span className="text-[11px] font-bold text-slate-700 font-mono block">
+                              3,500 ៛
+                            </span>
+                          </div>
                           <button
                             type="button"
                             onClick={(e) => {
