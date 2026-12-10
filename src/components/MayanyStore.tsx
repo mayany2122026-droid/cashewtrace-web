@@ -1674,6 +1674,167 @@ Sent via mayanyenterprise.com storefront`;
           </div>
         </div>
 
+        {/* 1B. FOUNDER PROFILE & BUSINESS RESPONSIBILITY */}
+        {(() => {
+          const founderCopy = isKhmer
+            ? {
+                title: 'សំ ម៉ាយ៉ានី (Mayany SAM)',
+                subtitle: 'ស្ថាបនិក និងអគ្គនាយិកា',
+                paragraphs: [
+                  'លោកស្រី សំ ម៉ាយ៉ានី គឺជាស្ថាបនិក និងអគ្គនាយិកានៃសហគ្រាស ម៉ាយ៉ានី ដែលជាអាជីវកម្មម្ហូបអាហារកម្ពុជា ឧទ្ទិសខ្លួនដើម្បីកែច្នៃគ្រាប់ស្វាយចន្ទីដែលទិញពីប្រភពក្នុងស្រុកកម្ពុជា ឲ្យទៅជាផលិតផលមានគុណភាពខ្ពស់ ឆ្ងាញ់ និងមានតម្លៃបន្ថែម។',
+                  'នាងជាអ្នកជំនាញកសិកម្ម បានបញ្ចប់ការសិក្សាពីសាកលវិទ្យាល័យភូមិន្ទកសិកម្ម និងមានសញ្ញាបត្រ MBA។ មុនពេលបង្កើតសហគ្រាស ម៉ាយ៉ានី នាងបានបង្រៀនមុខវិជ្ជាសេដ្ឋកិច្ចសង្គមនៅសាកលវិទ្យាល័យរយៈពេលប្រាំឆ្នាំ ទន្ទឹមនឹងការធ្វើការជាមួយនាយកដ្ឋានកសិកម្ម។',
+                  'ដោយមានបទពិសោធន៍ក្នុងវិស័យកសិកម្មរបស់កម្ពុជា នាងក៏បានជួយតភ្ជាប់អ្នកកែច្នៃគ្រាប់ស្វាយចន្ទីកម្ពុជាជាមួយអ្នកទិញអន្តរជាតិ ដោយគាំទ្រទំនាក់ទំនងអាជីវកម្មដែលនាំគ្រាប់ស្វាយចន្ទី និងម្រេចកំពត GI ទៅកាន់ទីផ្សារសហភាពអឺរ៉ុប កាណាដា និងជប៉ុន។',
+                  'សព្វថ្ងៃ នាងដឹកនាំសហគ្រាស ម៉ាយ៉ានី ដោយមានចក្ខុវិស័យបង្កើតតម្លៃបន្ថែមឲ្យបានច្រើនជាងមុនពីផលិតផលកសិកម្មរបស់កម្ពុជា ពង្រឹងទំនាក់ទំនងរវាងអ្នកផលិត និងអ្នកកែច្នៃក្នុងស្រុក និងនាំផលិតផលដែលផលិតនៅកម្ពុជាទៅកាន់ទីផ្សារអន្តរជាតិ។',
+                ],
+                boxHeading: 'ទទួលខុសត្រូវអាជីវកម្ម',
+                personLabel: 'អ្នកទទួលខុសត្រូវ',
+                personValue: 'សំ ម៉ាយ៉ានី (Mayany SAM)',
+                positionLabel: 'តួនាទី',
+                positionValue: 'ស្ថាបនិក និងអគ្គនាយិកា',
+                businessLabel: 'អាជីវកម្ម',
+                businessValue: 'សហគ្រាស ម៉ាយ៉ានី (MAYANY Enterprise)',
+                emailLabel: 'អ៊ីមែល',
+              }
+            : isFrench
+            ? {
+                title: 'Mayany SAM',
+                subtitle: 'Fondatrice & Directrice Générale',
+                paragraphs: [
+                  'Mayany SAM est la Fondatrice et Directrice Générale de MAYANY Enterprise, une entreprise alimentaire cambodgienne dédiée à la transformation des noix de cajou cambodgiennes d\'origine locale en produits délicieux, de haute qualité et à valeur ajoutée.',
+                  'Elle est agronome et diplômée de la Royal University of Agriculture, titulaire d\'un MBA. Avant de fonder MAYANY Enterprise, elle a enseigné pendant cinq ans l\'économie sociale à l\'université tout en travaillant avec le département d\'agronomie.',
+                  'Forte de son expérience dans le secteur agricole du Cambodge, Mayany a également aidé à mettre en relation des transformateurs cambodgiens de noix de cajou avec des acheteurs internationaux, soutenant des relations commerciales qui portent les amandes de cajou cambodgiennes et le poivre GI Kampot vers les marchés de l\'Union européenne, du Canada et du Japon.',
+                  'Aujourd\'hui, elle dirige MAYANY Enterprise avec la vision de créer davantage de valeur à partir des produits agricoles du Cambodge, de renforcer les liens entre producteurs et transformateurs locaux, et de faire rayonner les produits fabriqués au Cambodge sur les marchés internationaux.',
+                ],
+                boxHeading: 'Responsabilité de l\'Entreprise',
+                personLabel: 'Personne Responsable',
+                personValue: 'Mayany SAM',
+                positionLabel: 'Poste',
+                positionValue: 'Fondatrice & Directrice Générale',
+                businessLabel: 'Entreprise',
+                businessValue: 'MAYANY Enterprise',
+                emailLabel: 'E-mail',
+              }
+            : isKorean
+            ? {
+                title: 'Mayany SAM',
+                subtitle: '설립자 겸 최고경영자',
+                paragraphs: [
+                  'Mayany SAM은 현지에서 조달한 캄보디아산 캐슈넛을 맛있고 고품질의 부가가치 제품으로 가공하는 캄보디아 식품 기업 MAYANY Enterprise의 설립자이자 최고경영자입니다.',
+                  '그녀는 농학자이자 Royal University of Agriculture 졸업생이며 MBA 학위를 보유하고 있습니다. MAYANY Enterprise를 설립하기 전에는 대학에서 5년간 사회적 경제를 강의하는 동시에 농학과와 함께 근무했습니다.',
+                  '캄보디아 농업 분야에서의 경험을 바탕으로, Mayany는 캄보디아 캐슈넛 가공업체와 해외 바이어를 연결하는 데도 기여하여, 캄보디아산 캐슈넛 커널과 GI Kampot 후추를 유럽연합, 캐나다, 일본 시장에 공급하는 비즈니스 관계를 지원해 왔습니다.',
+                  '오늘날 그녀는 캄보디아 농산물에서 더 큰 가치를 창출하고, 현지 생산자와 가공업체 간의 연계를 강화하며, 캄보디아산 제품을 국제 시장으로 진출시키겠다는 비전으로 MAYANY Enterprise를 이끌고 있습니다.',
+                ],
+                boxHeading: '사업 책임 정보',
+                personLabel: '책임자',
+                personValue: 'Mayany SAM',
+                positionLabel: '직책',
+                positionValue: '설립자 겸 최고경영자',
+                businessLabel: '기업명',
+                businessValue: 'MAYANY Enterprise',
+                emailLabel: '이메일',
+              }
+            : isJapanese
+            ? {
+                title: 'Mayany SAM',
+                subtitle: '創業者兼最高経営責任者',
+                paragraphs: [
+                  'Mayany SAMは、カンボジア国内で調達したカシューナッツを美味しく高品質な高付加価値製品へと加工することに専念するカンボジアの食品企業 MAYANY Enterprise の創業者兼最高経営責任者です。',
+                  '彼女は農学者であり、Royal University of Agriculture の卒業生で、MBAを取得しています。MAYANY Enterprise を設立する前は、農学部と連携して働きながら、同大学で5年間、社会経済学を教えていました。',
+                  'カンボジアの農業分野での経験を活かし、Mayanyはカンボジアのカシューナッツ加工業者と海外バイヤーの橋渡しも支援し、カンボジア産カシューナッツカーネルと GI Kampot ペッパーを欧州連合（EU）、カナダ、日本市場へ届けるビジネス関係を育んできました。',
+                  '現在彼女は、カンボジアの農産物からより大きな価値を生み出し、地域の生産者と加工業者のつながりを強化し、カンボジア製製品を国際市場へ届けるというビジョンのもと、MAYANY Enterprise を率いています。',
+                ],
+                boxHeading: '事業責任者情報',
+                personLabel: '責任者',
+                personValue: 'Mayany SAM',
+                positionLabel: '役職',
+                positionValue: '創業者兼最高経営責任者',
+                businessLabel: '事業者名',
+                businessValue: 'MAYANY Enterprise',
+                emailLabel: 'メール',
+              }
+            : {
+                title: 'Mayany SAM',
+                subtitle: 'Founder & Chief Executive Officer',
+                paragraphs: [
+                  'Mayany SAM is the Founder and Chief Executive Officer of MAYANY Enterprise, a Cambodian food business dedicated to transforming locally sourced Cambodian cashews into delicious, high-quality, value-added products.',
+                  'She is an agronomist and a graduate of the Royal University of Agriculture, holding an MBA. Before establishing MAYANY Enterprise, she spent five years teaching Social Economy at the university while working with the Department of Agronomy.',
+                  'With experience in Cambodia\'s agricultural sector, Mayany has also helped connect Cambodian cashew processors with international buyers, supporting business relationships that bring Cambodian cashew kernels and GI Kampot pepper to markets in the European Union, Canada, and Japan.',
+                  'Today, she leads MAYANY Enterprise with a vision to create greater value from Cambodia\'s agricultural products, strengthen connections between local producers and processors, and bring Cambodian-made products to international markets.',
+                ],
+                boxHeading: 'Business Responsibility',
+                personLabel: 'Responsible Person',
+                personValue: 'Mayany SAM',
+                positionLabel: 'Position',
+                positionValue: 'Founder & Chief Executive Officer',
+                businessLabel: 'Business',
+                businessValue: 'MAYANY Enterprise',
+                emailLabel: 'Email',
+              };
+
+          return (
+            <div className="bg-gradient-to-br from-slate-50 via-white to-amber-50/40 border border-amber-200/80 rounded-2xl p-5 sm:p-7 space-y-5 relative z-10">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                <div className="lg:col-span-2 space-y-3">
+                  <div className="flex items-center gap-3 pb-2 border-b border-slate-200">
+                    <img
+                      src="/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg"
+                      alt="Mayany SAM"
+                      className="h-12 w-12 rounded-full object-cover ring-2 ring-amber-400 shadow-sm shrink-0 bg-white"
+                    />
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">
+                        {founderCopy.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-bold text-amber-800">
+                        {founderCopy.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {founderCopy.paragraphs.map((p, idx) => (
+                      <p key={idx}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-slate-950 text-white rounded-2xl p-5 border-2 border-amber-400/70 shadow-lg space-y-3.5">
+                  <div className="flex items-center gap-2 pb-2.5 border-b border-slate-800">
+                    <ShieldCheck size={16} className="text-amber-400 shrink-0" />
+                    <h4 className="text-sm font-extrabold text-amber-300 tracking-wide">
+                      {founderCopy.boxHeading}
+                    </h4>
+                  </div>
+                  <dl className="space-y-2.5 text-xs">
+                    <div>
+                      <dt className="text-[11px] font-semibold text-slate-400">{founderCopy.personLabel}</dt>
+                      <dd className="font-bold text-white mt-0.5">{founderCopy.personValue}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] font-semibold text-slate-400">{founderCopy.positionLabel}</dt>
+                      <dd className="font-semibold text-amber-200 mt-0.5">{founderCopy.positionValue}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] font-semibold text-slate-400">{founderCopy.businessLabel}</dt>
+                      <dd className="font-bold text-white mt-0.5">{founderCopy.businessValue}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[11px] font-semibold text-slate-400">{founderCopy.emailLabel}</dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href="mailto:mayany@mayanyenterprise.com"
+                          className="font-mono font-bold text-emerald-300 hover:text-emerald-200 underline break-all"
+                        >
+                          mayany@mayanyenterprise.com
+                        </a>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
         {/* 2. The 4 Pillars of Mayany Enterprise */}
         <div className="space-y-4">
           <div className="flex items-center gap-2">
