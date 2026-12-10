@@ -379,7 +379,7 @@ const POUCHES_30G_CATALOG = [
     priceUsd: 0.85,
     priceKhr: 3500,
     weight: '30g',
-    imageSrc: '/assets/aistudio/image_34a8645c.png'
+    imageSrc: '/assets/aistudio/Cheese_30g_4b8d576a.jpg'
   },
   {
     id: 'garlic-pouch-30g',
@@ -393,7 +393,7 @@ const POUCHES_30G_CATALOG = [
     priceUsd: 0.85,
     priceKhr: 3500,
     weight: '30g',
-    imageSrc: '/assets/aistudio/image_f4ebf7fe.png'
+    imageSrc: '/assets/aistudio/Garlic_30g_75853c3f.jpg'
   },
   {
     id: 'wasabi-pouch-30g',
@@ -404,10 +404,10 @@ const POUCHES_30G_CATALOG = [
     nameKo: '와사비 코팅 캐슈넛 (30g)',
     nameJa: 'わさびカシューナッツ (30g)',
     nameFr: 'Noix de Cajou au Wasabi (30g)',
-    priceUsd: 0.85,
-    priceKhr: 3500,
+    priceUsd: 0.95,
+    priceKhr: 3900,
     weight: '30g',
-    imageSrc: '/assets/aistudio/image_6b67ee6d.png'
+    imageSrc: '/assets/aistudio/Wasabi_30g_17a89bcc.jpg'
   },
   {
     id: 'chocolate-pouch-30g',
@@ -421,7 +421,7 @@ const POUCHES_30G_CATALOG = [
     priceUsd: 0.85,
     priceKhr: 3500,
     weight: '30g',
-    imageSrc: '/assets/aistudio/image_2bafa388.png'
+    imageSrc: '/assets/aistudio/Chocolate_30g_3f76634f.jpg'
   },
   {
     id: 'ginger-pouch-30g',
@@ -435,7 +435,7 @@ const POUCHES_30G_CATALOG = [
     priceUsd: 0.85,
     priceKhr: 3500,
     weight: '30g',
-    imageSrc: '/assets/aistudio/image_32853259.png'
+    imageSrc: '/assets/aistudio/Ginger_30g_89c1427c.jpg'
   }
 ];
 
@@ -1240,20 +1240,22 @@ Sent via mayanyenterprise.com storefront`;
           { id: 'chili', label: 'chili', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
           { id: 'sugar', label: 'sugar', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
           { id: 'pepper', label: 'pepper', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/assets/aistudio/image_2bafa388.png' },
-          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/image_6b67ee6d.png' },
-          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/image_32853259.png' },
-          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/image_34a8645c.png' },
-          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/image_f4ebf7fe.png' },
+          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/assets/aistudio/Chocolate_30g_3f76634f.jpg' },
+          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/Wasabi_30g_17a89bcc.jpg' },
+          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/Ginger_30g_89c1427c.jpg' },
+          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
+          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/Garlic_30g_75853c3f.jpg' },
         ];
         const activeFlavor = studentFlavors.find((f) => f.id === selectedStudentFlavor) || studentFlavors[6];
+        const activePriceUsd = activeFlavor.id === 'wasabi' ? '$0.95 USD' : '$0.85 USD';
+        const activePriceKhr = activeFlavor.id === 'wasabi' ? '3,900 ៛' : '3,500 ៛';
 
         return (
           <section
             id="student-study-snack"
             className="bg-white rounded-3xl border-2 border-amber-400/70 shadow-xl overflow-hidden text-left scroll-mt-24"
           >
-            {/* 5 Flavored 30 g Pouches Showcase Box ($0.85 USD each) at the Top */}
+            {/* 5 Flavored 30 g Pouches Showcase Box at the Top */}
             <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 space-y-4 border-b-2 border-amber-400/60">
               <div className="w-full max-w-md mx-auto bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center relative">
                 <img
@@ -1263,11 +1265,11 @@ Sent via mayanyenterprise.com storefront`;
                   className="w-full h-60 sm:h-72 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl"
                 />
                 <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-amber-400 text-xs font-extrabold font-mono shadow">
-                  30g • $0.85 USD / 3,500 ៛
+                  30g • {activePriceUsd} / {activePriceKhr}
                 </span>
               </div>
 
-              {/* 5 New Flavored 30g Pouches Row ($0.85 USD / 3,500 ៛ each, No QR) */}
+              {/* 5 New Flavored 30g Pouches Row ($0.85 USD / 3,500 ៛, Wasabi $0.95 USD / 3,900 ៛, No QR) */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                 {POUCHES_30G_CATALOG.map((pouch) => {
                   const isActive = selectedStudentFlavor === pouch.flavorId;
@@ -1292,10 +1294,10 @@ Sent via mayanyenterprise.com storefront`;
                         <div className="flex items-center justify-between gap-1">
                           <div className="leading-tight">
                             <span className="text-xs font-black text-amber-800 font-mono block">
-                              $0.85 USD
+                              ${pouch.priceUsd.toFixed(2)} USD
                             </span>
                             <span className="text-[11px] font-bold text-slate-700 font-mono block">
-                              3,500 ៛
+                              {pouch.priceKhr.toLocaleString('en-US')} ៛
                             </span>
                           </div>
                           <button
@@ -1403,20 +1405,22 @@ Sent via mayanyenterprise.com storefront`;
           { id: 'chili', label: 'chili', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
           { id: 'sugar', label: 'sugar', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
           { id: 'pepper', label: 'pepper', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/assets/aistudio/image_2bafa388.png' },
-          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/image_6b67ee6d.png' },
-          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/image_32853259.png' },
-          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/image_34a8645c.png' },
-          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/image_f4ebf7fe.png' },
+          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/assets/aistudio/Chocolate_30g_3f76634f.jpg' },
+          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/Wasabi_30g_17a89bcc.jpg' },
+          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/Ginger_30g_89c1427c.jpg' },
+          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
+          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/Garlic_30g_75853c3f.jpg' },
         ];
         const activeFlavor = officeFlavors.find((f) => f.id === selectedOfficeFlavor) || officeFlavors[6];
+        const activePriceUsd = activeFlavor.id === 'wasabi' ? '$0.95 USD' : '$0.85 USD';
+        const activePriceKhr = activeFlavor.id === 'wasabi' ? '3,900 ៛' : '3,500 ៛';
 
         return (
           <section
             id="office-break-snack"
             className="bg-white rounded-3xl border-2 border-amber-400/70 shadow-xl overflow-hidden text-left scroll-mt-24"
           >
-            {/* 5 Flavored 30 g Pouches Showcase Box ($0.85 USD each) at the Top */}
+            {/* 5 Flavored 30 g Pouches Showcase Box at the Top */}
             <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 space-y-4 border-b-2 border-amber-400/60">
               <div className="w-full max-w-md mx-auto bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center relative">
                 <img
@@ -1426,11 +1430,11 @@ Sent via mayanyenterprise.com storefront`;
                   className="w-full h-60 sm:h-72 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl"
                 />
                 <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-amber-400 text-xs font-extrabold font-mono shadow">
-                  30g • $0.85 USD / 3,500 ៛
+                  30g • {activePriceUsd} / {activePriceKhr}
                 </span>
               </div>
 
-              {/* 5 New Flavored 30g Pouches Row ($0.85 USD / 3,500 ៛ each, No QR) */}
+              {/* 5 New Flavored 30g Pouches Row ($0.85 USD / 3,500 ៛, Wasabi $0.95 USD / 3,900 ៛, No QR) */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                 {POUCHES_30G_CATALOG.map((pouch) => {
                   const isActive = selectedOfficeFlavor === pouch.flavorId;
@@ -1455,10 +1459,10 @@ Sent via mayanyenterprise.com storefront`;
                         <div className="flex items-center justify-between gap-1">
                           <div className="leading-tight">
                             <span className="text-xs font-black text-amber-800 font-mono block">
-                              $0.85 USD
+                              ${pouch.priceUsd.toFixed(2)} USD
                             </span>
                             <span className="text-[11px] font-bold text-slate-700 font-mono block">
-                              3,500 ៛
+                              {pouch.priceKhr.toLocaleString('en-US')} ៛
                             </span>
                           </div>
                           <button
