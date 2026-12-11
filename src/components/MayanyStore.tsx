@@ -622,8 +622,8 @@ export default function MayanyStore({
   const [currency, setCurrency] = useState<Currency>('KHR');
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'pouches' | 'jars' | 'beverage'>('all');
   const [selectedPreviewImage, setSelectedPreviewImage] = useState<string | null>(null);
-  const [selectedStudentFlavor, setSelectedStudentFlavor] = useState<string>('cheese');
-  const [selectedOfficeFlavor, setSelectedOfficeFlavor] = useState<string>('cheese');
+  const [selectedStudentFlavor, setSelectedStudentFlavor] = useState<string>('wasabi');
+  const [selectedOfficeFlavor, setSelectedOfficeFlavor] = useState<string>('wasabi');
   
   // Cart state: Record<productId, quantity>
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -1246,32 +1246,65 @@ Sent via mayanyenterprise.com storefront`;
           { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
           { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/Garlic_30g_75853c3f.jpg' },
         ];
-        const activeFlavor = studentFlavors.find((f) => f.id === selectedStudentFlavor) || studentFlavors[6];
-        const activePriceUsd = activeFlavor.id === 'wasabi' ? '$0.95 USD' : '$0.85 USD';
-        const activePriceKhr = activeFlavor.id === 'wasabi' ? '3,900 ៛' : '3,500 ៛';
+        const wasabiPouch = POUCHES_30G_CATALOG.find((p) => p.flavorId === 'wasabi') || POUCHES_30G_CATALOG[2];
+        const otherPouches = POUCHES_30G_CATALOG.filter((p) => p.flavorId !== 'wasabi');
+        const wasabiQty = cart[wasabiPouch.id] || 0;
+        const isWasabiActive = selectedStudentFlavor === wasabiPouch.flavorId;
 
         return (
           <section
             id="student-study-snack"
             className="bg-white rounded-3xl border-2 border-amber-400/70 shadow-xl overflow-hidden text-left scroll-mt-24"
           >
-            {/* 5 Flavored 30 g Pouches Showcase Box at the Top */}
+            {/* 5 Flavored 30 g Pouches Showcase Box: Wasabi on Top Row + 4 Other Flavors on Second Row (5 photos total) */}
             <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 space-y-4 border-b-2 border-amber-400/60">
-              <div className="w-full max-w-md mx-auto bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center relative">
+              {/* Top Row: Wasabi (30g) */}
+              <div
+                onClick={() => setSelectedStudentFlavor(wasabiPouch.flavorId)}
+                className={`w-full max-w-md mx-auto bg-white rounded-2xl p-3 sm:p-4 border-2 transition cursor-pointer flex flex-col gap-3 shadow-lg ${
+                  isWasabiActive ? 'border-amber-400 ring-2 ring-amber-400/60' : 'border-slate-700 hover:border-amber-300'
+                }`}
+              >
                 <img
-                  src={activeFlavor.img}
-                  alt="MAYANY 30 g cashew pouch"
-                  onClick={() => setSelectedPreviewImage(activeFlavor.img)}
-                  className="w-full h-60 sm:h-72 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl"
+                  src={wasabiPouch.imageSrc}
+                  alt={wasabiPouch.nameEn}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedStudentFlavor(wasabiPouch.flavorId);
+                    setSelectedPreviewImage(wasabiPouch.imageSrc);
+                  }}
+                  className="w-full h-56 sm:h-64 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl bg-slate-50"
                 />
-                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-amber-400 text-xs font-extrabold font-mono shadow">
-                  30g • {activePriceUsd} / {activePriceKhr}
-                </span>
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                  <div>
+                    <div className="text-sm font-extrabold text-slate-950">
+                      {wasabiPouch.label} (30g)
+                    </div>
+                    <div className="flex items-center gap-2 text-xs font-mono">
+                      <span className="font-black text-amber-800">
+                        ${wasabiPouch.priceUsd.toFixed(2)} USD
+                      </span>
+                      <span className="font-bold text-slate-700">
+                        / {wasabiPouch.priceKhr.toLocaleString('en-US')} ៛
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      addToCart(wasabiPouch.id, 1);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-xs font-bold transition cursor-pointer"
+                  >
+                    {wasabiQty > 0 ? `+1 (${wasabiQty})` : '+ Order'}
+                  </button>
+                </div>
               </div>
 
-              {/* 5 New Flavored 30g Pouches Row ($0.85 USD / 3,500 ៛, Wasabi $0.95 USD / 3,900 ៛, No QR) */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                {POUCHES_30G_CATALOG.map((pouch) => {
+              {/* Second Row: Other 4 Flavors (Cheese, Garlic, Chocolate, Ginger) */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                {otherPouches.map((pouch) => {
                   const isActive = selectedStudentFlavor === pouch.flavorId;
                   const qty = cart[pouch.id] || 0;
                   return (
@@ -1285,7 +1318,12 @@ Sent via mayanyenterprise.com storefront`;
                       <img
                         src={pouch.imageSrc}
                         alt={pouch.nameEn}
-                        className="w-full h-24 sm:h-28 object-cover rounded-xl bg-slate-50"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedStudentFlavor(pouch.flavorId);
+                          setSelectedPreviewImage(pouch.imageSrc);
+                        }}
+                        className="w-full h-24 sm:h-28 object-cover rounded-xl bg-slate-50 cursor-pointer"
                       />
                       <div className="space-y-1">
                         <div className="text-xs font-extrabold text-slate-950 truncate">
@@ -1411,32 +1449,65 @@ Sent via mayanyenterprise.com storefront`;
           { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
           { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/Garlic_30g_75853c3f.jpg' },
         ];
-        const activeFlavor = officeFlavors.find((f) => f.id === selectedOfficeFlavor) || officeFlavors[6];
-        const activePriceUsd = activeFlavor.id === 'wasabi' ? '$0.95 USD' : '$0.85 USD';
-        const activePriceKhr = activeFlavor.id === 'wasabi' ? '3,900 ៛' : '3,500 ៛';
+        const wasabiPouch = POUCHES_30G_CATALOG.find((p) => p.flavorId === 'wasabi') || POUCHES_30G_CATALOG[2];
+        const otherPouches = POUCHES_30G_CATALOG.filter((p) => p.flavorId !== 'wasabi');
+        const wasabiQty = cart[wasabiPouch.id] || 0;
+        const isWasabiActive = selectedOfficeFlavor === wasabiPouch.flavorId;
 
         return (
           <section
             id="office-break-snack"
             className="bg-white rounded-3xl border-2 border-amber-400/70 shadow-xl overflow-hidden text-left scroll-mt-24"
           >
-            {/* 5 Flavored 30 g Pouches Showcase Box at the Top */}
+            {/* 5 Flavored 30 g Pouches Showcase Box: Wasabi on Top Row + 4 Other Flavors on Second Row (5 photos total) */}
             <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black p-4 sm:p-6 space-y-4 border-b-2 border-amber-400/60">
-              <div className="w-full max-w-md mx-auto bg-white rounded-2xl p-3 sm:p-4 border-2 border-amber-400 shadow-lg flex items-center justify-center relative">
+              {/* Top Row: Wasabi (30g) */}
+              <div
+                onClick={() => setSelectedOfficeFlavor(wasabiPouch.flavorId)}
+                className={`w-full max-w-md mx-auto bg-white rounded-2xl p-3 sm:p-4 border-2 transition cursor-pointer flex flex-col gap-3 shadow-lg ${
+                  isWasabiActive ? 'border-amber-400 ring-2 ring-amber-400/60' : 'border-slate-700 hover:border-amber-300'
+                }`}
+              >
                 <img
-                  src={activeFlavor.img}
-                  alt="MAYANY 30 g cashew pouch"
-                  onClick={() => setSelectedPreviewImage(activeFlavor.img)}
-                  className="w-full h-60 sm:h-72 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl"
+                  src={wasabiPouch.imageSrc}
+                  alt={wasabiPouch.nameEn}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedOfficeFlavor(wasabiPouch.flavorId);
+                    setSelectedPreviewImage(wasabiPouch.imageSrc);
+                  }}
+                  className="w-full h-56 sm:h-64 object-contain cursor-pointer transition-transform duration-300 hover:scale-105 rounded-xl bg-slate-50"
                 />
-                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950 text-amber-300 border border-amber-400 text-xs font-extrabold font-mono shadow">
-                  30g • {activePriceUsd} / {activePriceKhr}
-                </span>
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                  <div>
+                    <div className="text-sm font-extrabold text-slate-950">
+                      {wasabiPouch.label} (30g)
+                    </div>
+                    <div className="flex items-center gap-2 text-xs font-mono">
+                      <span className="font-black text-amber-800">
+                        ${wasabiPouch.priceUsd.toFixed(2)} USD
+                      </span>
+                      <span className="font-bold text-slate-700">
+                        / {wasabiPouch.priceKhr.toLocaleString('en-US')} ៛
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      addToCart(wasabiPouch.id, 1);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-xs font-bold transition cursor-pointer"
+                  >
+                    {wasabiQty > 0 ? `+1 (${wasabiQty})` : '+ Order'}
+                  </button>
+                </div>
               </div>
 
-              {/* 5 New Flavored 30g Pouches Row ($0.85 USD / 3,500 ៛, Wasabi $0.95 USD / 3,900 ៛, No QR) */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                {POUCHES_30G_CATALOG.map((pouch) => {
+              {/* Second Row: Other 4 Flavors (Cheese, Garlic, Chocolate, Ginger) */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                {otherPouches.map((pouch) => {
                   const isActive = selectedOfficeFlavor === pouch.flavorId;
                   const qty = cart[pouch.id] || 0;
                   return (
@@ -1450,7 +1521,12 @@ Sent via mayanyenterprise.com storefront`;
                       <img
                         src={pouch.imageSrc}
                         alt={pouch.nameEn}
-                        className="w-full h-24 sm:h-28 object-cover rounded-xl bg-slate-50"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedOfficeFlavor(pouch.flavorId);
+                          setSelectedPreviewImage(pouch.imageSrc);
+                        }}
+                        className="w-full h-24 sm:h-28 object-cover rounded-xl bg-slate-50 cursor-pointer"
                       />
                       <div className="space-y-1">
                         <div className="text-xs font-extrabold text-slate-950 truncate">
