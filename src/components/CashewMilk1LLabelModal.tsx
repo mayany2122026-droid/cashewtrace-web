@@ -710,7 +710,7 @@ export default function CashewMilk1LLabelModal({
                   {/* Photo Display */}
                   <div className="lg:col-span-7 bg-slate-900 rounded-3xl overflow-hidden border border-emerald-500/30 shadow-xl relative group">
                     <img
-                      src="/images/mayany_cashew_milk_1l.jpg"
+                      src="/assets/aistudio/Cashew_Drink_753d0253.jpg"
                       alt="100% Plant-Based Cashew Milk 1L Bottle in Cambodian Plantation"
                       className="w-full h-auto object-cover max-h-[580px] mx-auto"
                       onError={(e) => { 
@@ -727,7 +727,7 @@ export default function CashewMilk1LLabelModal({
                         </div>
                       </div>
                       <a
-                        href="/images/mayany_cashew_milk_1l.jpg"
+                        href="/assets/aistudio/Cashew_Drink_753d0253.jpg"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="py-1 px-2.5 bg-white/20 hover:bg-white/30 text-white text-[11px] rounded-lg font-bold flex items-center gap-1 transition"

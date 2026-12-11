@@ -197,7 +197,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     badgeKh: '១L = $4.50 ($3.00 ភេសជ្ជៈ + $1.50 ដប)',
     badgeEn: '1L = $4.50 ($3.00 Drink + $1.50 Bottle)',
     badgeKo: '1L = $4.50 (음료 $3.00 + 유리병 $1.50)',
-    imageSrc: '/images/mayany_cashew_milk_1l.jpg',
+    imageSrc: '/assets/aistudio/Cashew_Drink_753d0253.jpg',
     descriptionKh: 'ទឹកដោះគោគ្រាប់ស្វាយចន្ទី ១០០% (Make to Order)។ សេចក្តីប្រកាសបញ្ជីគ្រឿងផ្សំពេញលេញ៖ ទឹកចម្រោះ 86%, គ្រាប់ស្វាយចន្ទី 12.9%, ស្ករ 0.86%, ម្សៅស្លឹកតើយ 0.13%, អំបិល 0.09%។ ភេសជ្ជៈប្រណិត អាចទទួលទានផ្ទាល់ភ្លាមៗ ឬលាយជាមួយកាហ្វេ។ គ្មានជាតិទឹកដោះគោគោ (Dairy-Free & Vegan) គ្មានជាតិ Gluten សម្បូរជីវជាតិ និងប្រូតេអ៊ីនធម្មជាតិ។ តម្លៃមានតម្លាភាព៖ ៤.៥០$ (ទឹកដោះគោ ៣.០០$ + ថ្លៃដបកែវ ១.៥០$)។ លើកក្រោយអាចយកដបកែវមកប្តូរទិញតែភេសជ្ជៈក្នុងតម្លៃត្រឹមតែ ៣.០០$។ ស្កេន QR លើដបដើម្បីកុម្ម៉ង់ទិញផ្ទាល់តាម WhatsApp។',
     descriptionEn: '100% plant-based cashew milk in 1L bottle. Smooth, creamy, naturally lactose-free and nutrient-dense. Transparent pricing: $4.50 total ($3.00 drink + $1.50 glass bottle). Bottle can be refilled or exchanged for $3.00. Direct order QR code on bottle.',
     descriptionKo: '유당이 전혀 없는 100% 식물성 프리미엄 캐슈넛 밀크 (1L 병). 부드럽고 진한 풍미로 비건 음료 및 라떼 베이스로 최적. 투명한 가격 정책: 총 $4.50 (음료 $3.00 + 유리병 원가 $1.50, 공병 반납 시 $3.00 재구매). 병 라벨 부착 QR 코드로 즉시 재주문 가능.',
