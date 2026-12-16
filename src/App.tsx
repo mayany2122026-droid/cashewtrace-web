@@ -107,6 +107,31 @@ function CashewTraceEcosystem() {
     };
   }, []);
 
+  // Domain-aware browser tab branding: CashewTrace is the default; switch to MAYANY Enterprise only on mayanyenterprise.com
+  useEffect(() => {
+    try {
+      if (typeof window === 'undefined' || typeof document === 'undefined') return;
+      const host = window.location.hostname.toLowerCase();
+      const isMayanyHost = host.includes('mayanyenterprise') && !host.includes('cashewtrace');
+
+      if (isMayanyHost) {
+        document.title = 'MAYANY Enterprise (សហគ្រាស ម៉ាយ៉ានី) • ហាងកសិផលកែច្នៃខ្មែរផ្លូវការ';
+        const mayanyLogo = '/assets/aistudio/Mayany_Enterprise_Logo_August_26_2026_4cdf6a3d.jpg';
+        document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((link) => {
+          link.setAttribute('href', mayanyLogo);
+          if (link.getAttribute('rel') === 'icon') {
+            link.setAttribute('type', 'image/jpeg');
+            link.removeAttribute('sizes');
+          }
+        });
+      } else {
+        document.title = 'CashewTrace - From Farm to Market | Cambodian Agricultural Value Chain';
+      }
+    } catch {
+      // Fallback safely to static index.html CashewTrace defaults
+    }
+  }, []);
+
   // Read URL query parameter on initial load and guarantee viewport starts at top
   useEffect(() => {
     if (typeof window === 'undefined') return;
