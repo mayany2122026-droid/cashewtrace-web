@@ -1,43 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="CashewTrace Icon">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#020617" />
+    <linearGradient id="cashewGradIconSvg" x1="15%" y1="30%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="55%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#d94e06" />
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f43f5e" />
-      <stop offset="50%" stop-color="#fb7185" />
-      <stop offset="100%" stop-color="#f59e0b" />
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="16" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
   </defs>
-  
-  <!-- Rounded Squircle Canvas -->
-  <rect width="512" height="512" rx="120" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="6" />
-  
-  <!-- Ambient Audio Waves (Concentric Rings) -->
-  <circle cx="256" cy="235" r="140" fill="none" stroke="#f43f5e" stroke-opacity="0.15" stroke-width="4" stroke-dasharray="8 8" />
-  <circle cx="256" cy="235" r="175" fill="none" stroke="#f59e0b" stroke-opacity="0.10" stroke-width="3" />
-  <circle cx="256" cy="235" r="105" fill="none" stroke="#f43f5e" stroke-opacity="0.25" stroke-width="5" />
 
-  <!-- Glowing Microphone Icon -->
-  <g filter="url(#glow)">
-    <!-- Mic Capsule Body -->
-    <rect x="216" y="145" width="80" height="150" rx="40" fill="url(#accentGrad)" />
-    
-    <!-- Mic Pickup Cradle / Arc -->
-    <path d="M 180 230 A 76 76 0 0 0 332 230" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" />
-    
-    <!-- Mic Stand Stem -->
-    <line x1="256" y1="306" x2="256" y2="360" stroke="#ffffff" stroke-width="18" stroke-linecap="round" />
-    
-    <!-- Mic Stand Base -->
-    <line x1="206" y1="360" x2="306" y2="360" stroke="#ffffff" stroke-width="18" stroke-linecap="round" />
-  </g>
+  <!-- Rounded White App Icon Background -->
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#ffffff" stroke="#e2e8f0" stroke-width="10" />
 
-  <!-- Brand Accent Dot / Voice Active Indicator -->
-  <circle cx="256" cy="185" r="8" fill="#ffffff" />
+  <!-- Official CashewTrace Magnifying Glass -->
+  <circle cx="282" cy="222" r="132" stroke="#18181b" stroke-width="24" fill="#ffffff" />
+  <path d="M 374 314 L 444 380" stroke="#18181b" stroke-width="46" stroke-linecap="round" />
+
+  <!-- Lower Curved Shadow Rim Under Cashew -->
+  <path
+    d="M 190 364 C 266 364, 338 318, 360 236 C 350 302, 286 352, 190 364 Z"
+    fill="#9a3412"
+  />
+
+  <!-- Curved Kidney-Bean Cashew Kernel with Crisp White Separation Border -->
+  <path
+    d="M 55 292 C 40 245, 72 198, 128 202 C 166 205, 196 202, 218 164 C 242 124, 304 120, 338 162 C 376 210, 356 296, 282 332 C 204 370, 74 352, 55 292 Z"
+    fill="url(#cashewGradIconSvg)"
+    stroke="#ffffff"
+    stroke-width="12"
+    stroke-linejoin="round"
+  />
+
+  <!-- Gloss Highlights Matching Official CashewTrace Mark -->
+  <path d="M 76 254 C 78 228, 108 214, 152 228" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none" />
+  <ellipse cx="268" cy="184" rx="14" ry="26" transform="rotate(30 268 184)" fill="#ffffff" />
+  <path d="M 212 242 C 228 232, 240 220, 248 208" stroke="#ffffff" stroke-width="9" stroke-linecap="round" fill="none" />
 </svg>
