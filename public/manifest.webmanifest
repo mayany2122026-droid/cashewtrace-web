@@ -1,6 +1,6 @@
 {
   "id": "com.cashewtrace.app",
-  "name": "CashewTrace & Mayany Digital Passport",
+  "name": "CashewTrace",
   "short_name": "CashewTrace",
   "description": "Cambodia Agricultural Traceability & Sourcing App for Farmers, SMEs, and Exporters",
   "start_url": "/?source=pwa",
