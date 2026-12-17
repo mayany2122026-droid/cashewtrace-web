@@ -384,16 +384,16 @@ const POUCHES_30G_CATALOG = [
   {
     id: 'garlic-pouch-30g',
     flavorId: 'garlic',
-    label: 'Garlic',
-    nameEn: 'Garlic Coated Cashew Kernels (30g)',
-    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបខ្ទឹមស (៣០g)',
-    nameKo: '갈릭 코팅 캐슈넛 (30g)',
-    nameJa: 'ガーリックカシューナッツ (30g)',
-    nameFr: 'Noix de Cajou à l\'Ail (30g)',
+    label: 'Garlic Sour & Spicy',
+    nameEn: 'Garlic Sour & Spicy Coated Cashew Kernels (30g)',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបខ្ទឹមស ជូរហិរ (៣០g)',
+    nameKo: '매콤새콤 갈릭 코팅 캐슈넛 (30g)',
+    nameJa: 'ガーリックサワー＆スパイシーカシューナッツ (30g)',
+    nameFr: 'Noix de Cajou à l\'Ail Aigre-Épicé (30g)',
     priceUsd: 0.85,
     priceKhr: 3500,
     weight: '30g',
-    imageSrc: '/assets/aistudio/Garlic_30g_75853c3f.jpg'
+    imageSrc: '/assets/aistudio/image_48bfd4b4.png'
   },
   {
     id: 'wasabi-pouch-30g',
@@ -1244,7 +1244,7 @@ Sent via mayanyenterprise.com storefront`;
           { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/Wasabi_30g_17a89bcc.jpg' },
           { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/Ginger_30g_89c1427c.jpg' },
           { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
-          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/Garlic_30g_75853c3f.jpg' },
+          { id: 'garlic', label: 'garlic sour & spicy', bg: whiteButton, img: '/assets/aistudio/image_48bfd4b4.png' },
         ];
         const wasabiPouch = POUCHES_30G_CATALOG.find((p) => p.flavorId === 'wasabi') || POUCHES_30G_CATALOG[2];
         const otherPouches = POUCHES_30G_CATALOG.filter((p) => p.flavorId !== 'wasabi');
@@ -1326,7 +1326,7 @@ Sent via mayanyenterprise.com storefront`;
                         className="w-full h-24 sm:h-28 object-cover rounded-xl bg-slate-50 cursor-pointer"
                       />
                       <div className="space-y-1">
-                        <div className="text-xs font-extrabold text-slate-950 truncate">
+                        <div className="text-xs font-extrabold text-slate-950 leading-tight">
                           {pouch.label} (30g)
                         </div>
                         <div className="flex items-center justify-between gap-1">
@@ -1377,7 +1377,7 @@ Sent via mayanyenterprise.com storefront`;
               {/* 8 Flavors as Small Tags / Buttons */}
               <div className="bg-amber-50/70 border border-amber-300 rounded-2xl p-4 sm:p-5 space-y-3">
                 <p className="text-xs sm:text-sm font-bold text-slate-950">
-                  Choose your flavor: chili, sugar, pepper, chocolate, wasabi, ginger, cheese or garlic.
+                  Choose your flavor: chili, sugar, pepper, chocolate, wasabi, ginger, cheese or garlic sour & spicy.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {studentFlavors.map((flavor) => {
@@ -1447,7 +1447,7 @@ Sent via mayanyenterprise.com storefront`;
           { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/Wasabi_30g_17a89bcc.jpg' },
           { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/Ginger_30g_89c1427c.jpg' },
           { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
-          { id: 'garlic', label: 'garlic', bg: whiteButton, img: '/assets/aistudio/Garlic_30g_75853c3f.jpg' },
+          { id: 'garlic', label: 'garlic sour & spicy', bg: whiteButton, img: '/assets/aistudio/image_48bfd4b4.png' },
         ];
         const wasabiPouch = POUCHES_30G_CATALOG.find((p) => p.flavorId === 'wasabi') || POUCHES_30G_CATALOG[2];
         const otherPouches = POUCHES_30G_CATALOG.filter((p) => p.flavorId !== 'wasabi');
@@ -1529,7 +1529,7 @@ Sent via mayanyenterprise.com storefront`;
                         className="w-full h-24 sm:h-28 object-cover rounded-xl bg-slate-50 cursor-pointer"
                       />
                       <div className="space-y-1">
-                        <div className="text-xs font-extrabold text-slate-950 truncate">
+                        <div className="text-xs font-extrabold text-slate-950 leading-tight">
                           {pouch.label} (30g)
                         </div>
                         <div className="flex items-center justify-between gap-1">
@@ -1580,7 +1580,7 @@ Sent via mayanyenterprise.com storefront`;
               {/* 8 Flavors as Small Two-Color Buttons */}
               <div className="bg-amber-50/70 border border-amber-300 rounded-2xl p-4 sm:p-5 space-y-3">
                 <p className="text-xs sm:text-sm font-bold text-slate-950">
-                  Choose your flavor: chili, sugar, pepper, chocolate, wasabi, ginger, cheese or garlic.
+                  Choose your flavor: chili, sugar, pepper, chocolate, wasabi, ginger, cheese or garlic sour & spicy.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {officeFlavors.map((flavor) => {
