@@ -184,6 +184,120 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     ]
   },
 
+  // 4B. 30g = $0.85 Sugar Coated Cashew Kernels (30g White Standing Pouch)
+  {
+    id: 'sugar-pouch-30g',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបស្ករ (កញ្ចប់ឈរ ៣០g)',
+    nameEn: 'Sugar Coated Cashew Kernels (30g Standing Pouch)',
+    nameKo: '슈가 코팅 캐슈넛 (30g 스탠딩 파우치)',
+    nameJa: 'シュガーコーティングカシューナッツ (30g)',
+    nameFr: 'Noix de Cajou au Sucre Naturel (Sachet 30g)',
+    category: 'pouches',
+    priceUsd: 0.85,
+    weight: '30g',
+    packageType: '30g White Standing Pouch with Window',
+    badgeKh: '៣០g = $0.85 (៣,៥០០ ៛)',
+    badgeEn: '30g = $0.85 (3,500 ៛)',
+    badgeKo: '30g = $0.85 (3,500 ៛)',
+    badgeJa: '30g = $0.85 (3,500 ៛)',
+    badgeFr: '30g = $0.85 (3,500 ៛)',
+    imageSrc: '/assets/aistudio/Sugar_30g_895b2e56.jpg',
+    descriptionKh: 'គ្រាប់ស្វាយចន្ទីស្រោបស្ករធម្មជាតិ កញ្ចប់ឈរពណ៌ស ៣០ ក្រាម មានបង្អួចថ្លាមើលឃើញសាច់គ្រាប់ (Ready to Eat)។ ស្រួយឆ្ងាញ់ ផ្អែមស្រទន់ ងាយស្រួលយកតាមខ្លួនសម្រាប់សិស្ស និស្សិត និងបុគ្គលិកការិយាល័យ (Barcode: 8847116350238)។',
+    descriptionEn: 'Ready-to-eat sugar coated cashew kernels in a convenient 30g white standing pouch with clear window. Crisp natural sweetness crafted in Cambodia (Barcode: 8847116350238, Lot: 2026-W32-SUG-01).',
+    descriptionKo: '투명 창이 있는 30g 화이트 스탠딩 파우치에 담긴 달콤 바삭한 슈가 코팅 캐슈넛(Ready to Eat). 학생 및 직장인 휴대용 간식으로 완벽합니다 (바코드: 8847116350238).',
+    highlightsKh: [
+      'កញ្ចប់ឈរពណ៌ស ៣០ ក្រាម មានបង្អួចថ្លា & ខ្សែរូតបិទជិត',
+      'រសជាតិស្ករធម្មជាតិស្រួយក្រមោក • Barcode: 8847116350238',
+      'តម្លៃសមរម្យត្រឹម $0.85 (៣,៥០០ ៛) ក្នុងមួយកញ្ចប់'
+    ],
+    highlightsEn: [
+      '30g white standing pouch with clear window & resealable top',
+      'Natural crisp sugar glaze • Barcode: 8847116350238',
+      'Official price: $0.85 USD (3,500 ៛) per pouch'
+    ],
+    highlightsKo: [
+      '30g 화이트 스탠딩 파우치 (투명 윈도우 & 지퍼백)',
+      '바삭한 천연 슈가 글레이즈 • 바코드: 8847116350238',
+      '공식 단가: $0.85 USD (3,500 ៛) / 팩'
+    ]
+  },
+
+  // 4C. 30g = $0.85 GI Kampot Black Pepper Coated Cashew Kernels (30g Kraft Standing Pouch)
+  {
+    id: 'pepper-pouch-30g',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI (កញ្ចប់ឈរ ៣០g)',
+    nameEn: 'GI Kampot Black Pepper Coated Cashew Kernels (30g Standing Pouch)',
+    nameKo: 'GI 캄폿 흑후추 코팅 캐슈넛 (30g 스탠딩 파우치)',
+    nameJa: 'GIカンポット黒胡椒カシューナッツ (30g)',
+    nameFr: 'Noix de Cajou au Poivre Noir de Kampot IGP (Sachet 30g)',
+    category: 'pouches',
+    priceUsd: 0.85,
+    weight: '30g',
+    packageType: '30g Kraft Standing Pouch with Window',
+    badgeKh: '៣០g = $0.85 (៣,៥០០ ៛)',
+    badgeEn: '30g = $0.85 (3,500 ៛)',
+    badgeKo: '30g = $0.85 (3,500 ៛)',
+    badgeJa: '30g = $0.85 (3,500 ៛)',
+    badgeFr: '30g = $0.85 (3,500 ៛)',
+    imageSrc: '/assets/aistudio/Pepper_30g_80ed7c11.jpg',
+    descriptionKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្រេចខ្មៅកំពត GI ពិតប្រាកដ កញ្ចប់ក្រដាសក្រាហ្វឈរ ៣០ ក្រាម (Ready to Eat)។ ក្លិនឈ្ងុយប្រហើរ ស្រួយឆ្ងាញ់បែបខ្មែរពិតៗ ងាយស្រួលដាក់តាមកាបូប (Barcode: 8847116350221)។',
+    descriptionEn: 'Ready-to-eat Cambodian cashew kernels coated with authentic GI Kampot black pepper in a 30g kraft standing pouch with clear window (Barcode: 8847116350221, Lot: 2026-W32-PEP-01).',
+    descriptionKo: '투명 창이 있는 30g 크라프트 스탠딩 파우치에 담긴 정품 GI 캄폿 흑후추 코팅 캐슈넛(Ready to Eat). 진한 풍미와 깔끔한 휴대성 (바코드: 8847116350221).',
+    highlightsKh: [
+      'កញ្ចប់ក្រដាសក្រាហ្វឈរ ៣០ ក្រាម ផ្សំពីម្រេចខ្មៅកំពត GI ពិតប្រាកដ',
+      'ត្រៀមញ៉ាំស្រាប់ (Ready to Eat) • Barcode: 8847116350221',
+      'តម្លៃសមរម្យត្រឹម $0.85 (៣,៥០០ ៛) ក្នុងមួយកញ្ចប់'
+    ],
+    highlightsEn: [
+      '30g kraft standing pouch coated with authentic GI Kampot black pepper',
+      'Ready-to-eat pocket snack • Barcode: 8847116350221',
+      'Official price: $0.85 USD (3,500 ៛) per pouch'
+    ],
+    highlightsKo: [
+      '30g 크라프트 스탠딩 파우치 • GI 캄폿 흑후추 정품 코팅',
+      '즉시 섭취 가능(Ready to Eat) • 바코드: 8847116350221',
+      '공식 단가: $0.85 USD (3,500 ៛) / 팩'
+    ]
+  },
+
+  // 4D. 30g = $0.85 Chili Coated Cashew Kernels (30g Kraft Standing Pouch)
+  {
+    id: 'chili-pouch-30g',
+    nameKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្ទេស (កញ្ចប់ឈរ ៣០g)',
+    nameEn: 'Chili Coated Cashew Kernels (30g Standing Pouch)',
+    nameKo: '칠리 코팅 캐슈넛 (30g 스탠딩 파우치)',
+    nameJa: 'チリコーティングカシューナッツ (30g)',
+    nameFr: 'Noix de Cajou au Piment (Sachet 30g)',
+    category: 'pouches',
+    priceUsd: 0.85,
+    weight: '30g',
+    packageType: '30g Kraft Standing Pouch with Window',
+    badgeKh: '៣០g = $0.85 (៣,៥០០ ៛)',
+    badgeEn: '30g = $0.85 (3,500 ៛)',
+    badgeKo: '30g = $0.85 (3,500 ៛)',
+    badgeJa: '30g = $0.85 (3,500 ៛)',
+    badgeFr: '30g = $0.85 (3,500 ៛)',
+    imageSrc: '/assets/aistudio/Chili_30g_a2f79c46.jpg',
+    descriptionKh: 'គ្រាប់ស្វាយចន្ទីស្រោបម្ទេសហឹរស្រួយ កញ្ចប់ក្រដាសក្រាហ្វឈរ ៣០ ក្រាម (Ready to Eat)។ រសជាតិហឹរឆ្ងាញ់ជក់មាត់ ងាយស្រួលញ៉ាំនៅសាលា ការិយាល័យ ឬពេលធ្វើដំណើរ (Barcode: 8847116350245)។',
+    descriptionEn: 'Ready-to-eat spicy chili coated Cambodian cashew kernels in a 30g kraft standing pouch with clear window (Barcode: 8847116350245, Lot: 2026-W32-CHI-01).',
+    descriptionKo: '투명 창이 있는 30g 크라프트 스탠딩 파우치에 담긴 매콤 바삭한 칠리 코팅 캐슈넛(Ready to Eat). 언제 어디서나 간편하게 즐길 수 있습니다 (바코드: 8847116350245).',
+    highlightsKh: [
+      'កញ្ចប់ក្រដាសក្រាហ្វឈរ ៣០ ក្រាម រសជាតិម្ទេសហឹរស្រួយ',
+      'ត្រៀមញ៉ាំស្រាប់ (Ready to Eat) • Barcode: 8847116350245',
+      'តម្លៃសមរម្យត្រឹម $0.85 (៣,៥០០ ៛) ក្នុងមួយកញ្ចប់'
+    ],
+    highlightsEn: [
+      '30g kraft standing pouch with savory & spicy chili coating',
+      'Ready-to-eat pocket snack • Barcode: 8847116350245',
+      'Official price: $0.85 USD (3,500 ៛) per pouch'
+    ],
+    highlightsKo: [
+      '30g 크라프트 스탠딩 파우치 • 매콤 바삭한 천연 칠리 시즈닝',
+      '즉시 섭취 가능(Ready to Eat) • 바코드: 8847116350245',
+      '공식 단가: $0.85 USD (3,500 ៛) / 팩'
+    ]
+  },
+
   // 5. 1L = $3.00 Cashew Milk (1 Liter Glass Bottle)
   {
     id: 'cashew-milk-1l',
@@ -460,9 +574,12 @@ export const getPassportBatch = (id: string): string => {
     case 'sugar-jar-175g': return '2026-cks-261j';
     case 'pepper-jar-175g': return '2026-ckp-261j';
     case 'cashew-powder-200g': return '2026-MAY-FLR';
-    case 'chili-pouch-50g': return '2026-ckc-261';
-    case 'sugar-pouch-50g': return '2026-cks-261';
-    case 'pepper-pouch-50g': return '2026-ckp-261';
+    case 'chili-pouch-50g':
+    case 'chili-pouch-30g': return '2026-ckc-261';
+    case 'sugar-pouch-50g':
+    case 'sugar-pouch-30g': return '2026-cks-261';
+    case 'pepper-pouch-50g':
+    case 'pepper-pouch-30g': return '2026-ckp-261';
     case 'pepper-broken-pouch-50g': return '2026-ckp-261';
     case 'cashew-milk-1l': return 'MTO-CM-1L';
     default: return '2026-ckp-261';
@@ -495,6 +612,24 @@ const getJapaneseHighlights = (id: string, weight: string, priceUsd: number): st
         '割れカシューナッツ 91.0% • GIカンポット黒胡椒 4.3%',
         '乳製品不使用（カシューミルク仕込み）• 50gチャック付き袋',
         `丸粒より40〜50%お得: $0.65 / 1袋（約${yenPrice}）`
+      ];
+    case 'sugar-pouch-30g':
+      return [
+        '30g クリーンホワイトスタンド袋（透明窓付き・携帯に便利）',
+        '自然な甘さとクリスピー食感 • バーコード: 8847116350238',
+        `公式価格: $0.85 USD (3,500 ៛) / 1袋（約${yenPrice}）`
+      ];
+    case 'pepper-pouch-30g':
+      return [
+        '30g クラフトスタンド袋 • 本場GIカンポット黒胡椒使用',
+        'そのまま食べられるポケットサイズ • バーコード: 8847116350221',
+        `公式価格: $0.85 USD (3,500 ៛) / 1袋（約${yenPrice}）`
+      ];
+    case 'chili-pouch-30g':
+      return [
+        '30g クラフトスタンド袋 • 旨辛チリコーティング',
+        'そのまま食べられるポケットサイズ • バーコード: 8847116350245',
+        `公式価格: $0.85 USD (3,500 ៛) / 1袋（約${yenPrice}）`
       ];
     case 'cashew-milk-1l':
       return [
@@ -565,6 +700,24 @@ const getFrenchHighlights = (id: string, _weight: string, priceUsd: number): str
         '91,0% Brisures de cajou • 4,3% Poivre Noir de Kampot IGP',
         'Sans produits laitiers (lait de cajou) • Sachet zip 50 g',
         `40 à 50 % plus abordable : $0.65 / sachet (≈ ${eurPrice})`
+      ];
+    case 'sugar-pouch-30g':
+      return [
+        'Sachet stand-up blanc 30 g avec fenêtre transparente',
+        'Glaçage au sucre naturel • Code-barres : 8847116350238',
+        `Prix officiel : $0.85 USD (3 500 ៛) / sachet (≈ ${eurPrice})`
+      ];
+    case 'pepper-pouch-30g':
+      return [
+        'Sachet stand-up kraft 30 g • Poivre Noir de Kampot IGP',
+        'Prêt à déguster • Code-barres : 8847116350221',
+        `Prix officiel : $0.85 USD (3 500 ៛) / sachet (≈ ${eurPrice})`
+      ];
+    case 'chili-pouch-30g':
+      return [
+        'Sachet stand-up kraft 30 g • Enrobage pimenté croquant',
+        'Prêt à déguster • Code-barres : 8847116350245',
+        `Prix officiel : $0.85 USD (3 500 ៛) / sachet (≈ ${eurPrice})`
       ];
     case 'cashew-milk-1l':
       return [
@@ -938,11 +1091,11 @@ Sent via mayanyenterprise.com storefront`;
           {[
             { 
               id: 'all', 
-              labelKh: 'ទាំងអស់ (All 9 Products)', 
-              labelEn: 'All 9 Products',
-              labelKo: '전체 9개 품목 (All 9)',
-              labelJa: '全9商品 (All 9)',
-              labelFr: 'Tous les 9 Produits'
+              labelKh: 'ទាំងអស់ (All 12 Products)', 
+              labelEn: 'All 12 Products',
+              labelKo: '전체 12개 품목 (All 12)',
+              labelJa: '全12商品 (All 12)',
+              labelFr: 'Tous les 12 Produits'
             },
             { 
               id: 'jars', 
@@ -954,11 +1107,11 @@ Sent via mayanyenterprise.com storefront`;
             },
             { 
               id: 'pouches', 
-              labelKh: 'កញ្ចប់ ៥០g ($0.65 - $1.25)', 
-              labelEn: '50g Pouches ($0.65 - $1.25)',
-              labelKo: '50g 파우치 ($0.65 - $1.25)',
-              labelJa: '50gパウチ ($0.65 - $1.25)',
-              labelFr: 'Sachets 50g ($0.65 - $1.25)'
+              labelKh: 'កញ្ចប់ ៣០g & ៥០g ($0.65 - $1.25)', 
+              labelEn: '30g & 50g Pouches ($0.65 - $1.25)',
+              labelKo: '30g & 50g 파우치 ($0.65 - $1.25)',
+              labelJa: '30g & 50gパウチ ($0.65 - $1.25)',
+              labelFr: 'Sachets 30g & 50g ($0.65 - $1.25)'
             },
             { 
               id: 'beverage', 
@@ -1237,15 +1390,16 @@ Sent via mayanyenterprise.com storefront`;
         const brownButton = 'bg-amber-900 text-white border-amber-950';
         const whiteButton = 'bg-white text-slate-900 border-amber-900';
         const studentFlavors = [
-          { id: 'chili', label: 'chili', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
-          { id: 'sugar', label: 'sugar', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
-          { id: 'pepper', label: 'pepper', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/assets/aistudio/Chocolate_30g_3f76634f.jpg' },
-          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/Wasabi_30g_17a89bcc.jpg' },
-          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/Ginger_30g_89c1427c.jpg' },
-          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
-          { id: 'garlic', label: 'garlic sour & spicy', bg: whiteButton, img: '/assets/aistudio/image_48bfd4b4.png' },
+          { id: 'chili', productId: 'chili-pouch-30g', label: 'chili', title: 'Chili Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: brownButton, img: '/assets/aistudio/Chili_30g_a2f79c46.jpg' },
+          { id: 'sugar', productId: 'sugar-pouch-30g', label: 'sugar', title: 'Sugar Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: whiteButton, img: '/assets/aistudio/Sugar_30g_895b2e56.jpg' },
+          { id: 'pepper', productId: 'pepper-pouch-30g', label: 'pepper', title: 'GI Kampot Black Pepper Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: brownButton, img: '/assets/aistudio/Pepper_30g_80ed7c11.jpg' },
+          { id: 'chocolate', productId: 'chocolate-pouch-30g', label: 'chocolate', title: 'Chocolate Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: brownButton, img: '/assets/aistudio/Chocolate_30g_3f76634f.jpg' },
+          { id: 'wasabi', productId: 'wasabi-pouch-30g', label: 'wasabi', title: 'Wasabi Coated Cashew Kernels (30g)', priceUsd: 0.95, priceKhr: 3900, bg: whiteButton, img: '/assets/aistudio/Wasabi_30g_17a89bcc.jpg' },
+          { id: 'ginger', productId: 'ginger-pouch-30g', label: 'ginger', title: 'Ginger Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: brownButton, img: '/assets/aistudio/Ginger_30g_89c1427c.jpg' },
+          { id: 'cheese', productId: 'cheese-pouch-30g', label: 'cheese', title: 'Cheese Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
+          { id: 'garlic', productId: 'garlic-pouch-30g', label: 'garlic sour & spicy', title: 'Garlic Sour & Spicy Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: whiteButton, img: '/assets/aistudio/image_48bfd4b4.png' },
         ];
+        const activeStudentFlavorItem = studentFlavors.find((f) => f.id === selectedStudentFlavor) || studentFlavors[4];
         const wasabiPouch = POUCHES_30G_CATALOG.find((p) => p.flavorId === 'wasabi') || POUCHES_30G_CATALOG[2];
         const otherPouches = POUCHES_30G_CATALOG.filter((p) => p.flavorId !== 'wasabi');
         const wasabiQty = cart[wasabiPouch.id] || 0;
@@ -1396,6 +1550,35 @@ Sent via mayanyenterprise.com storefront`;
                     );
                   })}
                 </div>
+                {activeStudentFlavorItem && (
+                  <div className="mt-3 bg-white border border-amber-300 rounded-xl p-3 flex items-center justify-between gap-3 shadow-2xs">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img
+                        src={activeStudentFlavorItem.img}
+                        alt={activeStudentFlavorItem.title}
+                        onClick={() => setSelectedPreviewImage(activeStudentFlavorItem.img)}
+                        className="w-14 h-14 rounded-lg object-cover border border-slate-200 cursor-pointer shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs sm:text-sm font-extrabold text-slate-950 leading-tight">
+                          {activeStudentFlavorItem.title}
+                        </div>
+                        <div className="text-xs font-mono font-bold text-amber-800 mt-0.5">
+                          ${activeStudentFlavorItem.priceUsd.toFixed(2)} USD / {activeStudentFlavorItem.priceKhr.toLocaleString('en-US')} ៛
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => addToCart(activeStudentFlavorItem.productId, 1)}
+                      className="px-3 py-2 rounded-xl bg-slate-950 hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-xs font-bold transition cursor-pointer shrink-0"
+                    >
+                      {(cart[activeStudentFlavorItem.productId] || 0) > 0
+                        ? `+1 (${cart[activeStudentFlavorItem.productId]})`
+                        : '+ Order'}
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Short Line with Simple Icons (Backpack, Energy, Price Tag) */}
@@ -1440,15 +1623,16 @@ Sent via mayanyenterprise.com storefront`;
         const brownButton = 'bg-amber-900 text-white border-amber-950';
         const whiteButton = 'bg-white text-slate-900 border-amber-900';
         const officeFlavors = [
-          { id: 'chili', label: 'chili', bg: brownButton, img: '/images/mayany_chili_pouch_50g.jpg' },
-          { id: 'sugar', label: 'sugar', bg: whiteButton, img: '/images/mayany_sugar_pouch_50g.jpg' },
-          { id: 'pepper', label: 'pepper', bg: brownButton, img: '/images/mayany_pepper_pouch_50g.jpg' },
-          { id: 'chocolate', label: 'chocolate', bg: brownButton, img: '/assets/aistudio/Chocolate_30g_3f76634f.jpg' },
-          { id: 'wasabi', label: 'wasabi', bg: whiteButton, img: '/assets/aistudio/Wasabi_30g_17a89bcc.jpg' },
-          { id: 'ginger', label: 'ginger', bg: brownButton, img: '/assets/aistudio/Ginger_30g_89c1427c.jpg' },
-          { id: 'cheese', label: 'cheese', bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
-          { id: 'garlic', label: 'garlic sour & spicy', bg: whiteButton, img: '/assets/aistudio/image_48bfd4b4.png' },
+          { id: 'chili', productId: 'chili-pouch-30g', label: 'chili', title: 'Chili Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: brownButton, img: '/assets/aistudio/Chili_30g_a2f79c46.jpg' },
+          { id: 'sugar', productId: 'sugar-pouch-30g', label: 'sugar', title: 'Sugar Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: whiteButton, img: '/assets/aistudio/Sugar_30g_895b2e56.jpg' },
+          { id: 'pepper', productId: 'pepper-pouch-30g', label: 'pepper', title: 'GI Kampot Black Pepper Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: brownButton, img: '/assets/aistudio/Pepper_30g_80ed7c11.jpg' },
+          { id: 'chocolate', productId: 'chocolate-pouch-30g', label: 'chocolate', title: 'Chocolate Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: brownButton, img: '/assets/aistudio/Chocolate_30g_3f76634f.jpg' },
+          { id: 'wasabi', productId: 'wasabi-pouch-30g', label: 'wasabi', title: 'Wasabi Coated Cashew Kernels (30g)', priceUsd: 0.95, priceKhr: 3900, bg: whiteButton, img: '/assets/aistudio/Wasabi_30g_17a89bcc.jpg' },
+          { id: 'ginger', productId: 'ginger-pouch-30g', label: 'ginger', title: 'Ginger Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: brownButton, img: '/assets/aistudio/Ginger_30g_89c1427c.jpg' },
+          { id: 'cheese', productId: 'cheese-pouch-30g', label: 'cheese', title: 'Cheese Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: whiteButton, img: '/assets/aistudio/Cheese_30g_4b8d576a.jpg' },
+          { id: 'garlic', productId: 'garlic-pouch-30g', label: 'garlic sour & spicy', title: 'Garlic Sour & Spicy Coated Cashew Kernels (30g)', priceUsd: 0.85, priceKhr: 3500, bg: whiteButton, img: '/assets/aistudio/image_48bfd4b4.png' },
         ];
+        const activeOfficeFlavorItem = officeFlavors.find((f) => f.id === selectedOfficeFlavor) || officeFlavors[4];
         const wasabiPouch = POUCHES_30G_CATALOG.find((p) => p.flavorId === 'wasabi') || POUCHES_30G_CATALOG[2];
         const otherPouches = POUCHES_30G_CATALOG.filter((p) => p.flavorId !== 'wasabi');
         const wasabiQty = cart[wasabiPouch.id] || 0;
@@ -1599,6 +1783,35 @@ Sent via mayanyenterprise.com storefront`;
                     );
                   })}
                 </div>
+                {activeOfficeFlavorItem && (
+                  <div className="mt-3 bg-white border border-amber-300 rounded-xl p-3 flex items-center justify-between gap-3 shadow-2xs">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img
+                        src={activeOfficeFlavorItem.img}
+                        alt={activeOfficeFlavorItem.title}
+                        onClick={() => setSelectedPreviewImage(activeOfficeFlavorItem.img)}
+                        className="w-14 h-14 rounded-lg object-cover border border-slate-200 cursor-pointer shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs sm:text-sm font-extrabold text-slate-950 leading-tight">
+                          {activeOfficeFlavorItem.title}
+                        </div>
+                        <div className="text-xs font-mono font-bold text-amber-800 mt-0.5">
+                          ${activeOfficeFlavorItem.priceUsd.toFixed(2)} USD / {activeOfficeFlavorItem.priceKhr.toLocaleString('en-US')} ៛
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => addToCart(activeOfficeFlavorItem.productId, 1)}
+                      className="px-3 py-2 rounded-xl bg-slate-950 hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-xs font-bold transition cursor-pointer shrink-0"
+                    >
+                      {(cart[activeOfficeFlavorItem.productId] || 0) > 0
+                        ? `+1 (${cart[activeOfficeFlavorItem.productId]})`
+                        : '+ Order'}
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Short Line with Simple Coffee Cup Icon */}
